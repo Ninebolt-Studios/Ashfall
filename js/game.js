@@ -46,6 +46,8 @@ const SKINS = {
   pghost: { name: 'Prestige Ghost', vest: 0x0c0c0e, helm: 0xd8aa48, solid: 0x16161a, metal: true, pshop: 2 },
   pcrimson: { name: 'Prestige Crimson', vest: 0x1a0606, helm: 0xc02020, solid: 0x4a0a0a, metal: true, glow: 0x6a0808, pshop: 3 },
   neonrunner: { name: 'Neon Runner', vest: 0x101820, helm: 0x2ee6c8, solid: 0x0e1418, glow: 0x0a4a40, pass: 3 },
+  snowstalker: { name: 'Snow Stalker', vest: 0xdfe8f0, helm: 0xf4f8ff, solid: 0xc8d4e0, glow: 0x4a7aa0, pass: 4 },
+  glacier: { name: 'Glacier', vest: 0x1a3550, helm: 0x9ad8ff, solid: 0x16283a, glow: 0x2a6a9a, metal: true, pass: 4 },
   gridghost: { name: 'Grid Ghost', vest: 0x0a0a12, helm: 0xff3ad0, solid: 0x14101c, glow: 0x4a0a3a, metal: true, pass: 3 },
   obsidian: { name: 'Obsidian', vest: 0x0d0e12, helm: 0x20222b, solid: 0x15161d },
   prism:  { name: 'Prism', vest: 0x1a2b4a, helm: 0x3fd0e0, tint: 0x9fe8ff, glow: 0x1f6fa0, metal: true },
@@ -111,10 +113,10 @@ const BP_S1 = { 2: ['title', 'Recruit'], 3: ['camo', 'sand'], 5: ['title', 'Mark
   42: ['camo', 'gold'], 45: ['title', 'Iron Phantom'], 48: ['title', 'Dust Legend'], 50: ['title', 'Season 1 Champion'] };
 // Premium pass: unlocked with a code you hand out. Change this string to whatever code you sell.
 // A new Premium code every season. Change these strings to whatever codes you sell.
-const PREMIUM_CODES = { 1: 'DUSTVIP', 2: 'SCYTHE26', 3: 'NEON26' };
+const PREMIUM_CODES = { 1: 'DUSTVIP', 2: 'SCYTHE26', 3: 'NEON26', 4: 'FROST26' };
 const premiumCode = n => PREMIUM_CODES[n] || ('DUSTVIP' + n);
 const PREMIUM_SKINS = new Set(['gold', 'obsidian', 'prism']);
-const WEAPONS_PREMIUM = { vx: 1, sc7: 2, nx3: 3 }; // premium weapon -> the season whose Premium pass awards it at the final tier
+const WEAPONS_PREMIUM = { vx: 1, sc7: 2, nx3: 3, ic4: 4 }; // premium weapon -> the season whose Premium pass awards it at the final tier
 // ---- weekly seasons: Season 1 runs until 20 Nov 2026; Season 2 starts then, and a new one every 7 days (UTC midnight) ----
 // To add a season: add an entry below. Seasons without an entry reuse an older theme.
 const SEASON2_START = Date.UTC(2026, 10, 16, 6), SEASON_START = Date.UTC(2026, 10, 27, 6), WEEK_MS = 7 * 864e5; // seasons flip at midnight Central time (Omaha) // Season 2: 16-26 Nov; Season 3 starts 27 Nov, then a new season every 7 days
@@ -149,6 +151,7 @@ function seasonRewards(n) {
     48: ['title', 'Dust Legend'], 52: ['title', 'Elite Operator'], 57: ['title', 'Warmaster'], 60: ['camo', 's' + n], 66: ['title', 'Unbreakable'],
     70: ['title', th.name + ' Ace'], 75: ['title', 'Season ' + n + ' Champion'] };
   if (n === 3) { r[35] = ['skin', 'neonrunner']; r[65] = ['skin', 'gridghost']; }
+  if (n === 4) { r[35] = ['skin', 'snowstalker']; r[65] = ['skin', 'glacier']; }
   for (let t = 4; t < 75; t += 5) if (!r[t]) r[t] = ['coins', t >= 50 ? 200 : 100];
   return r;
 }
@@ -323,11 +326,12 @@ const WEAPONS = {
   pdw: { name: 'Vektor PDW', cls: 'Machine pistol', mag: 40, rate: 0.055, dmg: 14, head: 1.6, r0: 10, r1: 28, fall: 0.45, spread: 0.014, move: 0.01, recoil: 0.006, reload: 1.5, zoom: 1.25, mob: 1.14, snd: 'smg', stats: [0.3, 1.0, 0.28, 0.95] },
   nx3: { name: 'NX-3 Voltline', cls: 'Premium battle rifle', mag: 24, rate: 0.14, dmg: 40, head: 2, r0: 38, r1: 82, fall: 0.74, spread: 0.0055, move: 0.02, recoil: 0.018, reload: 2.1, zoom: 1.8, mob: 0.97, snd: 'ar', stats: [0.8, 0.5, 0.86, 0.56], premium: 3 },
   sc7: { name: 'SC-7 Scythe', cls: 'Premium SMG', mag: 42, rate: 0.058, dmg: 20, head: 1.9, r0: 16, r1: 42, fall: 0.55, spread: 0.009, move: 0.009, recoil: 0.0065, reload: 1.6, zoom: 1.35, mob: 1.12, snd: 'smg', stats: [0.48, 0.96, 0.5, 0.94], premium: 2 },
+  ic4: { name: 'IC-4 Permafrost', cls: 'Premium marksman rifle', mag: 14, rate: 0.24, dmg: 56, head: 2.1, r0: 44, r1: 92, fall: 0.8, spread: 0.0022, move: 0.026, recoil: 0.024, reload: 2.2, zoom: 2.6, mob: 0.97, snd: 'dmr', stats: [0.82, 0.38, 0.92, 0.5], premium: 4 },
   vx:  { name: 'VX-9 Tempest', cls: 'Premium rifle', mag: 36, rate: 0.085, dmg: 27, head: 2.1, r0: 36, r1: 75, fall: 0.7, spread: 0.006, move: 0.016, recoil: 0.0085, reload: 1.9, zoom: 1.6, mob: 1.03, snd: 'ar', stats: [0.72, 0.74, 0.84, 0.8], premium: 1 },
   rev: { name: 'D50 Hand Cannon', cls: 'Revolver', mag: 6, rate: 0.5, dmg: 72, head: 2.2, r0: 22, r1: 52, fall: 0.6, spread: 0.004, move: 0.02, recoil: 0.06, reload: 2.5, zoom: 1.3, mob: 1.05, snd: 'snp', stats: [0.96, 0.18, 0.62, 0.68] },
 };
 // optic per weapon: holo/reddot keep the gun up with a centred reticle; scope/sniper magnify and hide the gun
-Object.assign(WEAPONS.ar,{optic:'holo',zoom:1.6}); Object.assign(WEAPONS.vx,{optic:'holo'}); Object.assign(WEAPONS.sc7,{optic:'holo'}); Object.assign(WEAPONS.nx3,{optic:'holo'}); Object.assign(WEAPONS.smg,{optic:'holo'}); Object.assign(WEAPONS.sg,{optic:'irons'}); Object.assign(WEAPONS.lmg,{optic:'reddot'}); Object.assign(WEAPONS.dmr,{optic:'scope',zoom:3}); Object.assign(WEAPONS.snp,{optic:'sniper',zoom:4.5}); Object.assign(WEAPONS.pst,{optic:'reddot'}); Object.assign(WEAPONS.br,{optic:'holo'}); Object.assign(WEAPONS.pdw,{optic:'reddot'}); Object.assign(WEAPONS.rev,{optic:'irons'});
+Object.assign(WEAPONS.ar,{optic:'holo',zoom:1.6}); Object.assign(WEAPONS.vx,{optic:'holo'}); Object.assign(WEAPONS.sc7,{optic:'holo'}); Object.assign(WEAPONS.nx3,{optic:'holo'}); Object.assign(WEAPONS.ic4,{optic:'scope',zoom:2.6}); Object.assign(WEAPONS.smg,{optic:'holo'}); Object.assign(WEAPONS.sg,{optic:'irons'}); Object.assign(WEAPONS.lmg,{optic:'reddot'}); Object.assign(WEAPONS.dmr,{optic:'scope',zoom:3}); Object.assign(WEAPONS.snp,{optic:'sniper',zoom:4.5}); Object.assign(WEAPONS.pst,{optic:'reddot'}); Object.assign(WEAPONS.br,{optic:'holo'}); Object.assign(WEAPONS.pdw,{optic:'reddot'}); Object.assign(WEAPONS.rev,{optic:'irons'});
 let loadout = store.get('loadout', 'ar');
 if (!WEAPONS[loadout]) loadout = 'ar';
 // the VX-9 Tempest is the reward for reaching the last tier with the Premium pass
@@ -1064,6 +1068,7 @@ function stepCamoAnim(dt) {
 }
 const HOLO_GLASS = new THREE.MeshBasicMaterial({ color: 0x9ad8ff, transparent: true, opacity: 0.16, depthWrite: false });
 const SCM = { copper: new THREE.MeshStandardMaterial({ color: 0xb8673a, roughness: 0.3, metalness: 0.9 }), glow: new THREE.MeshBasicMaterial({ color: 0xff8a2a, toneMapped: false }) };
+const ICM = { ice: new THREE.MeshBasicMaterial({ color: 0x9ad8ff, toneMapped: false }), frost: new THREE.MeshStandardMaterial({ color: 0xeaf6ff, roughness: 0.25, metalness: 0.4 }), deep: new THREE.MeshStandardMaterial({ color: 0x1a3550, roughness: 0.35, metalness: 0.7 }) };
 const NXM = { cyan: new THREE.MeshBasicMaterial({ color: 0x2ee6c8, toneMapped: false }), mag: new THREE.MeshBasicMaterial({ color: 0xff3ad0, toneMapped: false }), dark: new THREE.MeshStandardMaterial({ color: 0x14141c, roughness: 0.3, metalness: 0.8 }) };
 const VXM = { gold: new THREE.MeshStandardMaterial({ color: 0xd8aa48, roughness: 0.28, metalness: 0.95 }), glow: new THREE.MeshBasicMaterial({ color: 0x46e6ff, toneMapped: false }) };
 const TILE = new Map([[GM.metal, 0.25], [GM.poly, 0.12], [GM.fde, 0.12], [GM.barrel, 0.1]]);
@@ -1139,6 +1144,11 @@ function buildGunParts(key, grp) {
   if (key === 'smg' || key === 'sc7') {
     const o = rifle({ my: key === 'sc7' ? 0.01 : 0.02, opticY: key === 'sc7' ? 0.135 : 0.11, muzzleZ: key === 'sc7' ? -0.68 : -0.52, rear0: 0.12, recvF: -0.18, hgEnd: -0.36, magZ: -0.05, mag: 'straight', magLen: 0.21, stock: 'skeleton', stockEnd: 0.4, hg: 'tube', br: 0.016, muzzle: key === 'sc7' ? 'can' : 'flash', optic: 'holo', opticZ: 0.02, hip: key === 'sc7' ? [0.16, -0.14, -0.44] : null });
     if (key === 'sc7') { const cu = SCM.copper, glow = SCM.glow; B(0.074, 0.012, 0.3, 0, o.my + 0.052, -0.04, cu); [-1, 1].forEach(sd => B(0.004, 0.012, 0.16, sd * 0.042, o.my - 0.01, -0.27, glow)); Cy(0.036, 0.012, 0, o.my, o.muzzleZ + 0.01, glow); }
+    C(o);
+  } else if (key === 'ic4') { // Season 4 premium: frosted marksman rifle with glowing ice strips
+    const o = rifle({ my: 0.02, opticY: 0.15, muzzleZ: -1.08, rear0: 0.15, recvF: -0.28, hgEnd: -0.68, magZ: -0.07, mag: 'box', magLen: 0.13, stock: 'fixed', stockEnd: 0.52, furn: ICM.frost, hgM: ICM.deep, hg: 'rail', br: 0.019, muzzle: 'brake', optic: 'scope', opticZ: -0.02, scopeLen: 0.3, scopeR: 0.032 });
+    [-1, 1].forEach(sd => { B(0.004, 0.012, 0.34, sd * 0.042, o.my - 0.01, -0.44, ICM.ice); B(0.004, 0.01, 0.16, sd * 0.036, o.my + 0.02, 0.04, ICM.ice); });
+    B(0.074, 0.01, 0.3, 0, o.my + 0.053, -0.06, ICM.deep); Cy(0.03, 0.012, 0, o.my, o.muzzleZ + 0.02, ICM.ice); B(0.05, 0.012, 0.05, 0, o.my - 0.18, o.magZ - 0.02, ICM.ice);
     C(o);
   } else if (key === 'nx3') { // Season 3 premium: neon battle rifle
     const o = rifle({ my: 0.02, opticY: 0.145, muzzleZ: -0.96, rear0: 0.15, recvF: -0.27, hgEnd: -0.62, magZ: -0.06, mag: 'straight', magLen: 0.16, stock: 'fixed', stockEnd: 0.5, hg: 'rail', br: 0.02, muzzle: 'brake', optic: 'holo', opticZ: -0.12 });
@@ -3441,7 +3451,7 @@ function cloudInit() {
 const cloudMsg = t => { const m = $('cloudMsg'); if (m) m.textContent = t || ''; };
 function cloudUI() {
   if (!$('cloudBox')) return;
-  const u = CLOUD.user; $('cloudOut').hidden = !!u; $('cloudIn').hidden = !u; try { $('frCodeBox').hidden = !u; $('frSignHint').hidden = !!u; } catch (e) {}
+  const u = CLOUD.user; $('cloudOut').hidden = !!u; $('cloudIn').hidden = !u; try { $('frCodeBox').hidden = !u; $('frSignHint').hidden = !!u; $('frNameRow').hidden = !!u; $('frNameNote').hidden = !!u; renderFriends(); } catch (e) {}
   if (u) { const t = +store.get('cloudAt', 0); $('cloudWho').textContent = 'Signed in as ' + u.email + (t ? ' · saved to your account ' + new Date(t).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''); }
   const pc = $('pcName'); if (pc) pc.textContent = playerName + (u ? ' ☁️' : '');
 }
@@ -3526,7 +3536,8 @@ async function friendsRefresh() {
 }
 function renderOnFriends() {
   const box = $('onFriends'); if (!box) return; box.textContent = '';
-  if (!FR.list.length) { const s = document.createElement('span'); s.className = 'amsg'; s.textContent = 'No friends added yet.'; box.appendChild(s); return; }
+  try { renderFriends(); } catch (e) {} // one shared count + one 'no friends' line for both friend lists
+  if (!FR.list.length) return;
   for (const uid of FR.list) {
     const d = FR.data[uid] || {}, on = d.at && Date.now() - d.at < 150000, row = document.createElement('div'); row.className = 'ofr';
     const dot = document.createElement('i'); dot.className = 'dot' + (on ? ' on' : ''); row.appendChild(dot);
@@ -3858,8 +3869,9 @@ function friendStatus(name) {
 function renderFriends() {
   const box = $('frList'); if (!box) return; box.textContent = '';
   const list = FRIENDS.map(n => ({ n, s: friendStatus(n) })).sort((a, b) => b.s.on - a.s.on || a.n.localeCompare(b.n));
-  $('frCount').textContent = list.filter(f => f.s.on).length + ' online · ' + list.length + ' total';
-  if (!list.length) { const e = document.createElement('span'); e.className = 'amsg'; e.textContent = 'No friends added yet.'; box.appendChild(e); }
+  const codeF = CLOUD.user ? FR.list : [], codeOn = codeF.filter(u => FR.data[u] && FR.data[u].at && Date.now() - FR.data[u].at < 150000).length;
+  $('frCount').textContent = (list.filter(f => f.s.on).length + codeOn) + ' online · ' + (list.length + codeF.length) + ' total';
+  if (!list.length && !codeF.length) { const e = document.createElement('span'); e.className = 'amsg'; e.textContent = 'No friends added yet.'; box.appendChild(e); }
   for (const f of list) {
     const d = document.createElement('div'); d.className = 'friend' + (f.s.on ? ' on' : '');
     d.innerHTML = '<span class="dot"></span><b></b><span class="fs"></span><button type="button" aria-label="Remove friend">✕</button>';
