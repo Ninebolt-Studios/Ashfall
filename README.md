@@ -8,9 +8,9 @@
 
 *A Ninebolt Studios game.*
 
-## ▶️ [PLAY NOW — latest version (v150)](https://ninebolt-studios.github.io/Ashfall/?v=150)
+## ▶️ [PLAY NOW — latest version (v151)](https://ninebolt-studios.github.io/Ashfall/?v=151)
 
-**Latest:** https://ninebolt-studios.github.io/Ashfall/?v=150
+**Latest:** https://ninebolt-studios.github.io/Ashfall/?v=151
 
 🌐 **Ninebolt Studios website:** https://ninebolt-studios.github.io/Ninebolt-Studios-Website/
 
@@ -23,6 +23,7 @@ Open **[Ashfall.mobileconfig](https://ninebolt-studios.github.io/Ashfall/Ashfall
 ### Version history
 | Version | Link | What's new |
 |---|---|---|
+| **v151** | https://ninebolt-studios.github.io/Ashfall/?v=151 | **Fix:** the Career tab showed two Friends boxes (friend code + callsign) with two "No friends added yet" lines. Now it's one Friends box: signed in you add friends by code, signed out by callsign, with one shared count. **Season 4 prep (starts Fri Dec 4):** Premium code `FROST26` (works from Dec 4), **IC-4 Permafrost** premium marksman rifle at tier 75, and pass skins **Snow Stalker** (tier 35) and **Glacier** (tier 65). Season 3 (`NEON26`) stays live until then |
 | **v150** | https://ninebolt-studios.github.io/Ashfall/?v=150 | **Daily reward polish:** the daily card now shows your 7-day streak (D1 to D7) like the other Ninebolt games, day 7 now pays ◎ 400, and achievements pop in one at a time with an **Achievement unlocked** slide-in instead of a text banner. The Ninebolt website now has a **profile + leaderboards** section that shows your Ashfall stats next to the other games |
 | **v149** | https://ninebolt-studios.github.io/Ashfall/?v=149 | **Real JavaScript project:** Ashfall's code now lives in proper files: `js/game.js` (the game), `js/online.js` (online play) and `css/style.css` (styling) instead of everything packed into one HTML page, plus a Python release tool (`tools/release.py`) that checks the code and makes sure everyone gets the newest files. Same game, same saves: it just loads from real JavaScript files now |
 | **v148** | https://ninebolt-studios.github.io/Ashfall/?v=148 | **Phone + small iPad menu fix:** on a sideways phone or a small iPad, the right side of the Play page (Join party, Claim daily reward, the challenge rewards, lobby Refresh) was cut off the screen. It all fits now: a slimmer side menu, mode tiles in 2 columns at those sizes, and a compact header on short screens so you see more of the menu |
@@ -254,16 +255,16 @@ Crates hold shop-only operator skins (Sand Viper, Copperhead, Midnight, Royal Gu
 - **Daily item:** one crate item is for sale directly each day (Common 400, Rare 800, Epic 1,300, Legendary 2,000 coins). Everyone sees the same item. Your coins and crate items are saved on your device and in your backup code.
 
 ## Seasons
-> **Current Premium code (Season 2): `SCYTHE26`**. Enter it on the **Pass** tab.
+> **Current Premium code (Season 3): `NEON26`** · **Season 4 (from Dec 4): `FROST26`**. Enter it on the **Pass** tab.
 
 **Season 2** runs Nov 16–26. From **Season 3 (Nov 27)** a **new season starts every week** (Fridays at midnight Central time, Omaha). Each season has its own **color scheme**, **map decorations**, and a new season camo at tier 60. Everything you unlocked in earlier seasons stays yours.
 
 | Season | Dates (2026) | Theme | Premium code | Premium weapon |
 |---|---|---|---|---|
 | 1 | until Nov 15 | Dust Storm (50 tiers) | `DUSTVIP` | VX-9 Tempest rifle |
-| 2 | **Nov 16–26 (live now)** | Harvest: pumpkins and hay bales | **`SCYTHE26`** | SC-7 Scythe SMG |
-| 3 | Nov 27–Dec 3 | Neon Grid: glowing neon posts · pass skins Neon Runner (tier 35) and Grid Ghost (tier 65) | `NEON26` (works from Nov 27) | NX-3 Voltline battle rifle |
-| 4 | Dec 4–10 | Frostbite: ice crystals and snowfall | added the day before | added the day before |
+| 2 | Nov 16–26 | Harvest: pumpkins and hay bales | `SCYTHE26` | SC-7 Scythe SMG |
+| 3 | **Nov 27–Dec 3 (live now)** | Neon Grid: glowing neon posts · pass skins Neon Runner (tier 35) and Grid Ghost (tier 65) | **`NEON26`** | NX-3 Voltline battle rifle |
+| 4 | Dec 4–10 | Frostbite: ice crystals and snowfall · pass skins Snow Stalker (tier 35) and Glacier (tier 65) | `FROST26` (works from Dec 4) | IC-4 Permafrost marksman rifle |
 | 5 | Dec 11–17 | Midnight: floating violet orbs | added the day before | added the day before |
 | 6 | Dec 18–24 | **Christmas:** snow on every map, decorated trees with presents, snowmen, candy canes | added the day before | added the day before |
 | 7 | Dec 25–31 | **Christmas & New Year:** Christmas decorations with gold | added the day before | added the day before |
