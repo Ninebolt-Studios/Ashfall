@@ -16,15 +16,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>html,body{margin:0;background:#0f110d}</style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="js/online.js?v=20261124195256"></script>
-<script>(function(){var B='20261124195256',want='';function go(){if(!want||window.__dlBusy)return;if(sessionStorage.getItem('ds-rl')===want)return;sessionStorage.setItem('ds-rl',want);location.replace(location.pathname+'?v='+want+location.hash);}function ck(){try{fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B){want=m[1];go();}}).catch(function(){});}catch(e){}}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck();});window.addEventListener('pageshow',function(e){if(e.persisted)ck();});setInterval(ck,600000);window.__dlUpd=go;})();</script>
+<script src="js/online.js?v=20261130152046"></script>
+<script>(function(){var B='20261130152046',want='';function go(){if(!want||window.__dlBusy)return;if(sessionStorage.getItem('ds-rl')===want)return;sessionStorage.setItem('ds-rl',want);location.replace(location.pathname+'?v='+want+location.hash);}function ck(){try{fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B){want=m[1];go();}}).catch(function(){});}catch(e){}}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck();});window.addEventListener('pageshow',function(e){if(e.persisted)ck();});setInterval(ck,600000);window.__dlUpd=go;})();</script>
 </head>
 <body>
 <title>Ashfall</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261124195256">
+<link rel="stylesheet" href="css/style.css?v=20261130152046">
 
 <div id="oddsBox" hidden><div class="ob"><div class="obh"><span class="rvname" id="oddsTitle"></span><button class="btn ghost" id="oddsClose" type="button">Close</button></div><div class="pmsg" id="oddsNote"></div><div id="oddsList"></div></div></div>
 <div id="reveal" hidden><div class="rv" id="rvBox"><div class="rvimg" id="rvImg"></div><div class="rvrar" id="rvRar"></div><div class="rvname" id="rvName"></div><div class="pmsg" id="rvMsg"></div><div class="btnrow"><button class="btn go" id="rvEquip" type="button">Equip</button><button class="btn ghost" id="rvClose" type="button">Close</button></div></div></div>
@@ -413,9 +413,9 @@ if(img.complete&&img.naturalWidth)show();else{img.addEventListener('load',show);
             <div id="onFriends"></div>
           </div>
           <span class="amsg" id="frSignHint">Sign in under ☁️ Account (below) to get your own friend code and add friends with theirs.</span>
-        <div class="prow"><input type="text" id="frIn" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Friend's callsign" aria-label="Friend's callsign"><button class="btn go" id="frAdd" type="button">Add</button></div>
+        <div class="prow" id="frNameRow"><input type="text" id="frIn" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Friend's callsign" aria-label="Friend's callsign"><button class="btn go" id="frAdd" type="button">Add</button></div>
         <div class="friends" id="frList"></div>
-        <span class="amsg">Add friends by their exact callsign. You'll see when they're online and what they're playing. To play together, make a party on the Play tab and send them the code.</span>
+        <span class="amsg" id="frNameNote">No account? Add friends by their exact callsign instead. You'll see when they're online and what they're playing. To play together, make a party on the Play tab and send them the code.</span>
       </div>
       <div class="acct" id="clanBox">
         <span class="label">🛡️ Clan</span>
@@ -478,7 +478,7 @@ if(img.complete&&img.naturalWidth)show();else{img.addEventListener('load',show);
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/game.js?v=20261124195256"></script>
+<script src="js/game.js?v=20261130152046"></script>
 
 <script>/* offline support */ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); } catch (e) {}</script>
 </body>
