@@ -386,7 +386,7 @@
 			<key>PayloadDisplayName</key>
 			<string>Kite</string>
 			<key>PayloadIdentifier</key>
-			<string>app.netlify.kite-browser.webclip</string>
+			<string>io.github.ninebolt-studios.kite.webclip</string>
 			<key>PayloadType</key>
 			<string>com.apple.webClip.managed</string>
 			<key>PayloadUUID</key>
@@ -396,7 +396,7 @@
 			<key>Precomposed</key>
 			<true/>
 			<key>URL</key>
-			<string>https://kite-browser.netlify.app/</string>
+			<string>https://ninebolt-studios.github.io/Ashfall/kite/</string>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
@@ -404,7 +404,7 @@
 	<key>PayloadDisplayName</key>
 	<string>Kite</string>
 	<key>PayloadIdentifier</key>
-	<string>app.netlify.kite-browser</string>
+	<string>io.github.ninebolt-studios.kite</string>
 	<key>PayloadOrganization</key>
 	<string>Ninebolt Studios</string>
 	<key>PayloadRemovalDisallowed</key>

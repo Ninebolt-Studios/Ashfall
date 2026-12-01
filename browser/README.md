@@ -54,7 +54,7 @@ Requires iOS / iPadOS 17 or later.
 
 The [`kite/`](../kite) folder is Kite as a full-screen web app that installs on the Home Screen from a `.mobileconfig` profile, the same way Ashfall does:
 
-1. Open `https://<where-it's-hosted>/Kite.mobileconfig` in **Safari** on the iPhone or iPad.
+1. Open **https://ninebolt-studios.github.io/Ashfall/kite/Kite.mobileconfig** in **Safari** on the iPhone or iPad (or open https://ninebolt-studios.github.io/Ashfall/kite/ and tap **Get**).
 2. Tap **Allow**, then go to **Settings → Profile Downloaded → Install**.
 3. The Kite icon appears on the Home Screen and opens full screen.
 

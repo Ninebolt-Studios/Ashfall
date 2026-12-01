@@ -4,7 +4,7 @@ as a full-screen web app. Usage: python3 tools/make_kite_profile.py [URL]"""
 import plistlib, sys, uuid
 from pathlib import Path
 
-URL = sys.argv[1] if len(sys.argv) > 1 else "https://kite-browser.netlify.app/"
+URL = sys.argv[1] if len(sys.argv) > 1 else "https://ninebolt-studios.github.io/Ashfall/kite/"
 root = Path(__file__).resolve().parent.parent / "kite"
 icon = (root / "kite-touch.png").read_bytes()
 
@@ -21,7 +21,7 @@ profile = {
         "Label": "Kite",
         "PayloadDescription": "Adds the Kite search browser to your Home Screen.",
         "PayloadDisplayName": "Kite",
-        "PayloadIdentifier": "app.netlify.kite-browser.webclip",
+        "PayloadIdentifier": "io.github.ninebolt-studios.kite.webclip",
         "PayloadType": "com.apple.webClip.managed",
         "PayloadUUID": clip_uuid,
         "PayloadVersion": 1,
@@ -30,7 +30,7 @@ profile = {
     }],
     "PayloadDescription": "Installs Kite, a small, fast, quiet search browser, on your Home Screen. Remove it any time in Settings → General → VPN & Device Management.",
     "PayloadDisplayName": "Kite",
-    "PayloadIdentifier": "app.netlify.kite-browser",
+    "PayloadIdentifier": "io.github.ninebolt-studios.kite",
     "PayloadOrganization": "Ninebolt Studios",
     "PayloadRemovalDisallowed": False,
     "PayloadType": "Configuration",
