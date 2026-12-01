@@ -1,25 +1,25 @@
 // swift-tools-version: 5.9
 
-// Bolt Browser: a lightweight, search-first web browser for iPhone and iPad.
+// Kite: a lightweight, search-first web browser for iPhone and iPad.
 // Open this folder in Swift Playgrounds (iPad or Mac) or Xcode to build and run it.
 
 import PackageDescription
 import AppleProductTypes
 
 let package = Package(
-    name: "Bolt Browser",
+    name: "Kite",
     platforms: [
         .iOS("17.0")
     ],
     products: [
         .iOSApplication(
-            name: "Bolt Browser",
+            name: "Kite",
             targets: ["AppModule"],
-            bundleIdentifier: "com.ninebolt.boltbrowser",
+            bundleIdentifier: "com.ninebolt.kite",
             displayVersion: "1.0",
             bundleVersion: "1",
             appIcon: .asset("AppIcon"),
-            accentColor: .presetColor(.orange),
+            accentColor: .presetColor(.blue),
             supportedDeviceFamilies: [
                 .pad,
                 .phone

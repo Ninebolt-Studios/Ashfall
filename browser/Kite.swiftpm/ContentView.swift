@@ -26,7 +26,7 @@ struct ContentView: View {
                 }
             }
             .environmentObject(store)
-            .tint(.orange)
+            .tint(.kite)
         }
         .onChange(of: scenePhase) {
             if scenePhase != .active { store.saveSession() }
@@ -93,7 +93,7 @@ struct BrowserScreen: View {
         .animation(.snappy, value: tab.readerUnavailable)
         .sheet(item: $tab.readerArticle) { article in
             ReaderView(article: article) { url in store.open(url) }
-                .tint(.orange)
+                .tint(.kite)
         }
     }
 

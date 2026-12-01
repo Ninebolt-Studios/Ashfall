@@ -1,14 +1,14 @@
 import SwiftUI
 
 @main
-struct BoltBrowserApp: App {
+struct KiteApp: App {
     @StateObject private var store = BrowserStore()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(store)
-                .tint(.orange)
+                .tint(.kite)
         }
         .commands {
             BrowserCommands(store: store)

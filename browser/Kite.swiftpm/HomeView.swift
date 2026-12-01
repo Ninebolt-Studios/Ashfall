@@ -13,10 +13,10 @@ struct HomeView: View {
             VStack(spacing: 26) {
                 Spacer(minLength: 36)
 
-                BoltMark(size: 68, isPrivate: isPrivate)
+                KiteMark(size: 68, isPrivate: isPrivate)
 
                 VStack(spacing: 6) {
-                    Text(isPrivate ? "Private Tab" : "Bolt")
+                    Text(isPrivate ? "Private Tab" : "Kite")
                         .font(.system(size: 34, weight: .bold, design: .rounded))
                     if isPrivate {
                         Text("Pages, searches and cookies from private tabs are forgotten when you close them.")
@@ -78,7 +78,7 @@ struct HomeView: View {
             LinearGradient(
                 colors: isPrivate
                     ? [Color.purple.opacity(0.22), Color(.systemBackground)]
-                    : [Color.orange.opacity(0.12), Color(.systemBackground)],
+                    : [Color.kite.opacity(0.13), Color(.systemBackground)],
                 startPoint: .top, endPoint: .center
             )
             .ignoresSafeArea()
@@ -122,23 +122,55 @@ struct LetterIcon: View {
     }
 }
 
-struct BoltMark: View {
+extension Color {
+    /// Kite's sky blue.
+    static let kite = Color(red: 0.18, green: 0.48, blue: 1.0)
+}
+
+/// The kite from the app icon, drawn as a shape so it stays crisp at any size.
+struct KiteGlyph: Shape {
+    func path(in rect: CGRect) -> Path {
+        func p(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            CGPoint(x: rect.minX + x * rect.width, y: rect.minY + y * rect.height)
+        }
+        var path = Path()
+        path.move(to: p(0.66, 0))
+        path.addLine(to: p(1, 0.53))
+        path.addLine(to: p(0.14, 1))
+        path.addLine(to: p(0, 0.30))
+        path.closeSubpath()
+        return path
+    }
+}
+
+struct KiteMark: View {
     var size: CGFloat = 64
     var isPrivate = false
 
     var body: some View {
-        Image(systemName: isPrivate ? "eyeglasses" : "bolt.fill")
-            .font(.system(size: size * 0.5, weight: .bold))
-            .foregroundStyle(.white)
-            .frame(width: size, height: size)
-            .background(
-                LinearGradient(
-                    colors: isPrivate ? [.purple, .indigo] : [Color(red: 1, green: 0.62, blue: 0.1), Color(red: 0.95, green: 0.33, blue: 0.1)],
-                    startPoint: .topLeading, endPoint: .bottomTrailing
-                ),
-                in: RoundedRectangle(cornerRadius: size * 0.27, style: .continuous)
-            )
-            .shadow(color: .orange.opacity(isPrivate ? 0 : 0.3), radius: 12, y: 6)
+        ZStack {
+            if isPrivate {
+                Image(systemName: "eyeglasses")
+                    .font(.system(size: size * 0.45, weight: .bold))
+            } else {
+                KiteGlyph()
+                    .fill(.white)
+                    .frame(width: size * 0.46, height: size * 0.5)
+                    .shadow(color: .black.opacity(0.15), radius: 2, y: 1)
+            }
+        }
+        .foregroundStyle(.white)
+        .frame(width: size, height: size)
+        .background(
+            LinearGradient(
+                colors: isPrivate
+                    ? [.purple, .indigo]
+                    : [Color(red: 0.36, green: 0.77, blue: 1.0), Color(red: 0.16, green: 0.38, blue: 0.94)],
+                startPoint: .topLeading, endPoint: .bottomTrailing
+            ),
+            in: RoundedRectangle(cornerRadius: size * 0.27, style: .continuous)
+        )
+        .shadow(color: Color.kite.opacity(isPrivate ? 0 : 0.3), radius: 12, y: 6)
     }
 }
 

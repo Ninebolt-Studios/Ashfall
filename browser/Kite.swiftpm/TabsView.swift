@@ -127,7 +127,7 @@ struct TabCard: View {
                         .scaledToFill()
                         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
                 } else {
-                    Image(systemName: tab.url == nil ? (tab.isPrivate ? "eyeglasses" : "bolt.fill") : "globe")
+                    Image(systemName: tab.url == nil ? (tab.isPrivate ? "eyeglasses" : "magnifyingglass") : "globe")
                         .font(.largeTitle)
                         .foregroundStyle(.tertiary)
                 }
