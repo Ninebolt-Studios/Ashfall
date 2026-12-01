@@ -4,7 +4,7 @@ import Foundation
 /// It only blocks requests to these networks from *other* sites, so the
 /// networks' own websites keep working.
 enum ContentBlocker {
-    static let identifier = "BoltBlocker-v1"
+    static let identifier = "KiteBlocker-v1"
 
     static let blockedDomains: [String] = [
         "doubleclick.net", "googlesyndication.com", "googleadservices.com",

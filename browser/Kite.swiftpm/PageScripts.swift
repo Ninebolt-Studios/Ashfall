@@ -1,6 +1,6 @@
 import Foundation
 
-/// JavaScript run inside pages. All of it runs in Bolt's own script world,
+/// JavaScript run inside pages. All of it runs in Kite's own script world,
 /// so pages can't see or tamper with it.
 enum PageScripts {
 
@@ -8,13 +8,13 @@ enum PageScripts {
     static let pickElementToHide = #"""
     return await new Promise((resolve) => {
       const style = document.createElement('style');
-      style.textContent = '.__bolt_pick{outline:3px solid #ff8a00!important;outline-offset:-3px!important;background-color:rgba(255,138,0,.14)!important;cursor:crosshair!important}';
+      style.textContent = '.__kite_pick{outline:3px solid #2f7bff!important;outline-offset:-3px!important;background-color:rgba(47,123,255,.14)!important;cursor:crosshair!important}';
       document.documentElement.appendChild(style);
       let current = null;
       const mark = (el) => {
-        if (current) current.classList.remove('__bolt_pick');
+        if (current) current.classList.remove('__kite_pick');
         current = el;
-        if (el) el.classList.add('__bolt_pick');
+        if (el) el.classList.add('__kite_pick');
       };
       const target = (el) => {
         // Prefer a whole box over a tiny bit of text or an icon.
@@ -48,7 +48,7 @@ enum PageScripts {
         document.removeEventListener('click', click, true);
         mark(null);
         style.remove();
-        window.__boltCancelPick = undefined;
+        window.__kiteCancelPick = undefined;
         resolve(value || '');
       };
       const over = (e) => mark(target(e.target));
@@ -62,7 +62,7 @@ enum PageScripts {
         el.style.setProperty('display', 'none', 'important');
         finish(selector);
       };
-      window.__boltCancelPick = () => finish(null);
+      window.__kiteCancelPick = () => finish(null);
       document.addEventListener('mouseover', over, true);
       document.addEventListener('touchstart', touch, { capture: true, passive: true });
       document.addEventListener('click', click, true);
@@ -70,7 +70,7 @@ enum PageScripts {
     });
     """#
 
-    static let cancelPick = "if (window.__boltCancelPick) window.__boltCancelPick(); return true;"
+    static let cancelPick = "if (window.__kiteCancelPick) window.__kiteCancelPick(); return true;"
 
     /// Applies the items the person hid on each site, before the page draws.
     static func hiddenElementsScript(_ rules: [String: [String]]) -> String {
@@ -141,8 +141,8 @@ enum PageScripts {
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta http-equiv="Content-Security-Policy" content="script-src 'none'">
         <style>
-          :root { color-scheme: light dark; --text:#1d1d1f; --muted:#6e6e73; --bg:#fbf8f3; --link:#d9530f; --rule:#e6e0d6; }
-          @media (prefers-color-scheme: dark) { :root { --text:#ececec; --muted:#9a9aa0; --bg:#161618; --link:#ff9a4d; --rule:#2c2c30; } }
+          :root { color-scheme: light dark; --text:#1d1d1f; --muted:#6e6e73; --bg:#fbf8f3; --link:#1f6fe5; --rule:#e6e0d6; }
+          @media (prefers-color-scheme: dark) { :root { --text:#ececec; --muted:#9a9aa0; --bg:#161618; --link:#5aa8ff; --rule:#2c2c30; } }
           html { -webkit-text-size-adjust: none; }
           body { margin:0; background:var(--bg); color:var(--text);
                  font: \(Int(19 * fontScale))px/1.62 -apple-system-font, "New York", Georgia, serif;
