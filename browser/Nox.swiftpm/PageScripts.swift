@@ -8,13 +8,13 @@ enum PageScripts {
     static let pickElementToHide = #"""
     return await new Promise((resolve) => {
       const style = document.createElement('style');
-      style.textContent = '.__kite_pick{outline:3px solid #2f7bff!important;outline-offset:-3px!important;background-color:rgba(47,123,255,.14)!important;cursor:crosshair!important}';
+      style.textContent = '.__nox_pick{outline:3px solid #f2c14e!important;outline-offset:-3px!important;background-color:rgba(242,193,78,.16)!important;cursor:crosshair!important}';
       document.documentElement.appendChild(style);
       let current = null;
       const mark = (el) => {
-        if (current) current.classList.remove('__kite_pick');
+        if (current) current.classList.remove('__nox_pick');
         current = el;
-        if (el) el.classList.add('__kite_pick');
+        if (el) el.classList.add('__nox_pick');
       };
       const target = (el) => {
         // Prefer a whole box over a tiny bit of text or an icon.
@@ -48,7 +48,7 @@ enum PageScripts {
         document.removeEventListener('click', click, true);
         mark(null);
         style.remove();
-        window.__kiteCancelPick = undefined;
+        window.__noxCancelPick = undefined;
         resolve(value || '');
       };
       const over = (e) => mark(target(e.target));
@@ -62,7 +62,7 @@ enum PageScripts {
         el.style.setProperty('display', 'none', 'important');
         finish(selector);
       };
-      window.__kiteCancelPick = () => finish(null);
+      window.__noxCancelPick = () => finish(null);
       document.addEventListener('mouseover', over, true);
       document.addEventListener('touchstart', touch, { capture: true, passive: true });
       document.addEventListener('click', click, true);
@@ -70,7 +70,7 @@ enum PageScripts {
     });
     """#
 
-    static let cancelPick = "if (window.__kiteCancelPick) window.__kiteCancelPick(); return true;"
+    static let cancelPick = "if (window.__noxCancelPick) window.__noxCancelPick(); return true;"
 
     /// Applies the items the person hid on each site, before the page draws.
     static func hiddenElementsScript(_ rules: [String: [String]]) -> String {

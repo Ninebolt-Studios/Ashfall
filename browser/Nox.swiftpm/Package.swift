@@ -1,25 +1,25 @@
 // swift-tools-version: 5.9
 
-// Kite: a lightweight, search-first web browser for iPhone and iPad.
+// Nox: a lightweight, search-first web browser for iPhone and iPad.
 // Open this folder in Swift Playgrounds (iPad or Mac) or Xcode to build and run it.
 
 import PackageDescription
 import AppleProductTypes
 
 let package = Package(
-    name: "Kite",
+    name: "Nox",
     platforms: [
         .iOS("17.0")
     ],
     products: [
         .iOSApplication(
-            name: "Kite",
+            name: "Nox",
             targets: ["AppModule"],
-            bundleIdentifier: "com.ninebolt.kite",
+            bundleIdentifier: "com.ninebolt.nox",
             displayVersion: "1.0",
             bundleVersion: "1",
             appIcon: .asset("AppIcon"),
-            accentColor: .presetColor(.red),
+            accentColor: .presetColor(.yellow),
             supportedDeviceFamilies: [
                 .pad,
                 .phone
