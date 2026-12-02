@@ -18,7 +18,7 @@ struct HomeView: View {
                 if isPrivate {
                     Text("Private")
                         .font(.subheadline.weight(.semibold))
-                        .foregroundStyle(Color.nox)
+                        .foregroundStyle(Color.atlas)
                     Text("Nothing from private tabs is kept once you close them.")
                         .font(.subheadline)
                         .foregroundStyle(.secondary)
@@ -170,18 +170,18 @@ struct LetterIcon: View {
 }
 
 extension Color {
-    /// Nox's one accent colour: the blue dot from the icon.
-    static let nox = Color(red: 0.30, green: 0.49, blue: 1.0)
+    /// Atlas's one accent colour: the blue dot from the icon.
+    static let atlas = Color(red: 0.30, green: 0.49, blue: 1.0)
 }
 
-struct NoxMark: View {
+struct AtlasMark: View {
     var size: CGFloat = 64
     var isPrivate = false
 
     var body: some View {
         Image(systemName: isPrivate ? "eyeglasses" : "moon.stars.fill")
             .font(.system(size: size * 0.46, weight: .semibold))
-            .foregroundStyle(isPrivate ? Color(red: 0.56, green: 0.69, blue: 1) : Color.nox)
+            .foregroundStyle(isPrivate ? Color(red: 0.56, green: 0.69, blue: 1) : Color.atlas)
             .frame(width: size, height: size)
             .background(Color.black, in: RoundedRectangle(cornerRadius: size * 0.27, style: .continuous))
             .overlay(

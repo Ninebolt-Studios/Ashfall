@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nox</title>
+<title>Atlas</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Nox">
+<meta name="apple-mobile-web-app-title" content="Atlas">
 <meta name="theme-color" content="#000000">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="nox-touch.png">
+<link rel="apple-touch-icon" href="atlas-touch.png">
 <style>
 :root{--bg:#000;--fg:#f5f5f7;--dim:#8e8e93;--faint:#48484a;--line:rgba(255,255,255,.08);--edge:rgba(255,255,255,.14);--field:#1c1c1e;--hi:#4d7cff;--mono:ui-monospace,"SF Mono",Menlo,monospace;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);color-scheme:dark}
 body.p{--bg:#0b0816;--field:#1a1530;--hi:#a78bfa;--line:rgba(190,170,255,.1);--edge:rgba(190,170,255,.2)}
@@ -31,7 +31,7 @@ h2{font-size:13px;font-weight:600;color:var(--dim);margin:28px 0 4px;display:fle
 h2 button{color:var(--hi);font-weight:400}
 ul{list-style:none;margin:0;padding:0}
 .r{display:flex;align-items:center;border-bottom:1px solid var(--line)}
-.r>button:first-child{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 0;text-align:left}
+.r>.lk{color:inherit;text-decoration:none;-webkit-touch-callout:none;flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:12px 0;text-align:left}
 .r i{font:600 11px/20px inherit;font-style:normal;width:20px;height:20px;border-radius:5px;display:grid;place-items:center;background:var(--field);color:var(--dim);flex:none;overflow:hidden}
 .r i img,.favs img{width:100%;height:100%;object-fit:contain}
 .r i svg{width:11px;height:11px}
@@ -39,11 +39,12 @@ ul{list-style:none;margin:0;padding:0}
 .r .x{width:40px;height:40px;color:var(--faint);font-size:19px}
 .r:active{background:rgba(255,255,255,.03)}
 .favs{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:14px 8px;padding-top:8px}
-.favs button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--dim);min-width:0}
-.favs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.favs a{color:inherit;text-decoration:none;-webkit-touch-callout:none}
+.favs button,.favs a{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--dim);min-width:0}
+.favs a span,.favs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .favs em{width:52px;height:52px;border-radius:13px;background:var(--field);display:grid;place-items:center;overflow:hidden;font:600 20px inherit;font-style:normal;color:var(--fg)}
 .favs em img{width:28px;height:28px}
-.favs button:active em{opacity:.6}
+.favs a:active em,.favs button:active em{opacity:.6}
 .favs.ed em{outline:2px solid #ff453a;outline-offset:-2px}
 .empty{color:var(--faint);padding:10px 0}
 .dock{position:sticky;bottom:0;padding:16px 0 calc(var(--sb) + 10px);background:linear-gradient(transparent,var(--bg) 18px)}
@@ -87,7 +88,7 @@ p.n{color:var(--dim);font-size:13.5px;margin:12px 0 0}
 </head>
 <body>
 <div class="app">
-  <div class="top"><img src="nox-192.png" alt="">Nox<span class="pv m" id="pv" hidden>Private</span></div>
+  <div class="top"><img src="atlas-192.png" alt="">Atlas<span class="pv m" id="pv" hidden>Private</span></div>
   <main>
     <div id="tw"><h2>Tabs<button id="all"></button></h2><ul id="tp"></ul></div>
     <h2>Favorites<button id="ed">Edit</button></h2>
@@ -112,7 +113,7 @@ p.n{color:var(--dim);font-size:13.5px;margin:12px 0 0}
   <button class="o2" data-k="safari"><span>Open sites in Safari</span><span class="m"></span></button>
   <button class="o2" id="ch"><span>Clear history</span><span class="m">→</span></button>
   <p class="n">Shortcuts: type <b>yt</b>, <b>w</b>, <b>gh</b>, <b>r</b>, <b>a</b>, <b>m</b> or <b>g</b>, a space, then your search to go straight to YouTube, Wikipedia, GitHub, Reddit, Amazon, Maps or Google.</p>
-  <p class="n">Get the app: Share → Add to Home Screen, or install <a href="Nox.mobileconfig" style="color:var(--hi)">the profile</a> in Safari. Everything stays on this device.</p></div>
+  <p class="n">Get the app: Share → Add to Home Screen, or install <a href="Atlas.mobileconfig" style="color:var(--hi)">the profile</a> in Safari. Everything stays on this device.</p></div>
 <div class="sh" id="add"><div class="hd"><b>Add favorite</b><button data-c>Cancel</button></div>
   <form id="af" style="all:unset;display:block"><input class="f" id="an" placeholder="Name"><input class="f" id="au" placeholder="example.com" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false">
   <div class="ft"><button class="w" id="as" disabled>Add</button></div></form></div>
@@ -138,32 +139,37 @@ function resolve(t){t=t.trim();if(!t)return null;const m=t.match(/^(\S+)\s+(.+)$
 const tabs=()=>S.p?S.pt:S.tabs;
 function saveTabs(){if(!S.p)ls.s('tabs',S.tabs)}
 let rt;
-function go(t){if(!t)return;
+// iOS opens a tapped link reliably in its viewer; a script-set location can come up black.
+// So every site opens through a real <a> link.
+function nav(u){const a=document.createElement('a');a.href=u;if(S.safari){a.target='_blank';a.rel='noopener'}document.body.append(a);a.click();a.remove()}
+function go(t,viaLink){if(!t)return;
   const list=tabs().filter(x=>x.url!==t.u);list.unshift({id:Date.now().toString(36),kind:t.k==='u'?'site':'search',label:t.l,url:t.u,t:Date.now()});list.length=Math.min(list.length,40);
   if(S.p)S.pt=list;else{S.tabs=list;S.hist=[{kind:list[0].kind,label:t.l,url:t.u}].concat(S.hist.filter(h=>h.url!==t.u)).slice(0,80);ls.s('recent',S.hist)}
-  saveTabs();q.blur();q.value='';typed();render();
-  if(S.safari)open(t.u,'_blank','noopener');else location.href=t.u;
+  saveTabs();q.blur();q.value='';typed();
+  // A link that is clicked must still be on the page for iOS to follow it, so redraw a moment later.
+  if(viaLink)setTimeout(render,400);else{render();nav(t.u)}
   // Tapping Done on the site brings you back to your tab list.
   if(S.tabsOnReturn){clearTimeout(rt);rt=setTimeout(()=>{if(!S.open)sheet('tabs')},700)}}
-const row=t=>`<li class="r"><button data-o="${t.id}"><i>${t.kind==='search'?QI:ico(t.url)}</i><b>${esc(t.label)}</b></button><button class="x" data-x="${t.id}" aria-label="Close">×</button></li>`;
+const tgt=()=>S.safari?' target="_blank" rel="noopener"':'';
+const row=t=>`<li class="r"><a class="lk" href="${esc(t.url)}"${tgt()} data-o="${t.id}"><i>${t.kind==='search'?QI:ico(t.url)}</i><b>${esc(t.label)}</b></a><button class="x" data-x="${t.id}" aria-label="Close">×</button></li>`;
 function render(){const l=tabs();
   $('tb').textContent=l.length;$('tw').hidden=!l.length;$('all').textContent=l.length>3?'Show all '+l.length:'';
   $('tp').innerHTML=l.slice(0,3).map(row).join('');
   $('tl').innerHTML=l.length?l.map(row).join(''):'<li class="empty">No tabs. Search or tap a favorite.</li>';
   $('tt').textContent=S.p?'Private tabs':'Tabs';
   $('fv').className='favs'+(S.ed?' ed':'');
-  $('fv').innerHTML=S.fav.map((f,i)=>`<button data-f="${i}"><em>${ico(f[1])}</em><span>${S.ed?'Remove':esc(f[0])}</span></button>`).join('')+'<button class="add" data-f="+"><em>+</em><span>Add</span></button>';
+  $('fv').innerHTML=S.fav.map((f,i)=>S.ed?`<button data-f="${i}"><em>${ico(f[1])}</em><span>Remove</span></button>`:`<a href="${esc(f[1])}"${tgt()} data-f="${i}"><em>${ico(f[1])}</em><span>${esc(f[0])}</span></a>`).join('')+'<button class="add" data-f="+"><em>+</em><span>Add</span></button>';
   $('ed').textContent=S.ed?'Done':'Edit';
   document.body.classList.toggle('p',S.p);$('pv').hidden=!S.p;$('pb').className=S.p?'on':'';
   $('eb').textContent=E[S.e][0];q.placeholder=S.p?'Search privately':'Search or type a URL'}
 function tabClick(e){const x=e.target.closest('[data-x]'),o=e.target.closest('[data-o]');
   if(x){const id=x.dataset.x;if(S.p)S.pt=S.pt.filter(t=>t.id!==id);else S.tabs=S.tabs.filter(t=>t.id!==id);saveTabs();render()}
-  else if(o){const t=tabs().find(t=>t.id===o.dataset.o);if(t){close_();go({k:t.kind==='site'?'u':'s',l:t.label,u:t.url})}}}
+  else if(o){const t=tabs().find(t=>t.id===o.dataset.o);if(t){close_();go({k:t.kind==='site'?'u':'s',l:t.label,u:t.url},true)}else e.preventDefault()}}
 $('tp').onclick=tabClick;$('tl').onclick=tabClick;
 $('fv').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;const i=b.dataset.f;
   if(i==='+')return sheet('add');
   if(S.ed){S.fav.splice(+i,1);ls.s('favs',S.fav.map(f=>({name:f[0],url:f[1]})));if(!S.fav.length)S.ed=false;return render()}
-  go({k:'u',l:host(S.fav[i][1]),u:S.fav[i][1]})};
+  go({k:'u',l:host(S.fav[i][1]),u:S.fav[i][1]},true)};
 $('ed').onclick=()=>{S.ed=!S.ed;render()};
 // Typing: suggestions from history and favorites (and DuckDuckGo only if turned on).
 let live=[],seq=0,lt;

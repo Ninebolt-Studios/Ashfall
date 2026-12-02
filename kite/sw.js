@@ -1,6 +1,6 @@
-// Nox: opens instantly, even offline. Serves the saved copy first, then quietly updates it.
-const CACHE = 'nox-v3';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'nox-touch.png', 'nox-192.png', 'nox-512.png'];
+// Atlas: opens instantly, even offline. Serves the saved copy first, then quietly updates it.
+const CACHE = 'atlas-v1';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'atlas-touch.png', 'atlas-192.png', 'atlas-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
