@@ -210,9 +210,9 @@ struct BrowserScreen: View {
 
     private var barBackground: some View {
         ZStack {
-            Rectangle().fill(.bar)
+            Rectangle().fill(Color.black)
             if tab.isPrivate {
-                Rectangle().fill(Color.purple.opacity(0.18))
+                Rectangle().fill(Color.purple.opacity(0.14))
             }
         }
         .ignoresSafeArea()

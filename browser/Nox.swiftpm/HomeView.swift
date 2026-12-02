@@ -1,130 +1,177 @@
 import SwiftUI
 
-/// The new-tab page: a search pill and your favorites as letter tiles.
+/// The new-tab page: your open tabs and favorites, on black. Nothing else.
 struct HomeView: View {
     @EnvironmentObject private var store: BrowserStore
     let isPrivate: Bool
     let onSearchTap: () -> Void
 
-    private let columns = [GridItem(.adaptive(minimum: 76, maximum: 96), spacing: 18)]
+    private let columns = [GridItem(.adaptive(minimum: 64, maximum: 84), spacing: 10)]
+
+    private var openTabs: [BrowserTab] {
+        Array(store.tabs.filter { $0.isPrivate == isPrivate && $0.url != nil }.prefix(5))
+    }
 
     var body: some View {
         ScrollView {
-            VStack(spacing: 26) {
-                Spacer(minLength: 36)
-
-                NoxMark(size: 68, isPrivate: isPrivate)
-
-                VStack(spacing: 6) {
-                    Text(isPrivate ? "Private Tab" : "Nox")
-                        .font(.system(size: 34, weight: .bold, design: .rounded))
-                    if isPrivate {
-                        Text("Pages, searches and cookies from private tabs are forgotten when you close them.")
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .multilineTextAlignment(.center)
-                            .frame(maxWidth: 360)
-                    }
+            VStack(alignment: .leading, spacing: 0) {
+                if isPrivate {
+                    Text("Private")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(Color.nox)
+                    Text("Nothing from private tabs is kept once you close them.")
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .padding(.top, 2)
                 }
 
-                Button(action: onSearchTap) {
-                    HStack(spacing: 10) {
-                        Image(systemName: "magnifyingglass")
-                        Text("Search \(store.engine.name) or type an address")
-                            .lineLimit(1)
-                        Spacer(minLength: 0)
+                if !openTabs.isEmpty {
+                    SectionHeader(title: "Tabs")
+                    ForEach(openTabs) { tab in
+                        HomeTabRow(tab: tab)
                     }
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 18)
-                    .frame(height: 52)
-                    .background(Color(.secondarySystemBackground), in: Capsule())
-                    .overlay(Capsule().stroke(Color.primary.opacity(0.06)))
                 }
-                .buttonStyle(.plain)
-                .frame(maxWidth: 560)
 
                 if !store.bookmarks.isEmpty {
-                    VStack(alignment: .leading, spacing: 14) {
-                        Text("Favorites")
-                            .font(.headline)
-                        LazyVGrid(columns: columns, alignment: .leading, spacing: 18) {
-                            ForEach(store.bookmarks) { bookmark in
-                                Button { store.open(bookmark.url) } label: {
-                                    FavoriteTile(title: bookmark.title)
+                    SectionHeader(title: "Favorites")
+                    LazyVGrid(columns: columns, alignment: .leading, spacing: 16) {
+                        ForEach(store.bookmarks) { bookmark in
+                            Button { store.open(bookmark.url) } label: {
+                                FavoriteTile(bookmark: bookmark)
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu {
+                                Button { store.newTab(isPrivate: isPrivate, url: bookmark.url) } label: {
+                                    Label("Open in New Tab", systemImage: "plus.square.on.square")
                                 }
-                                .buttonStyle(.plain)
-                                .contextMenu {
-                                    Button { store.newTab(isPrivate: isPrivate, url: bookmark.url) } label: {
-                                        Label("Open in New Tab", systemImage: "plus.square.on.square")
-                                    }
-                                    Button(role: .destructive) {
-                                        store.bookmarks.removeAll { $0.id == bookmark.id }
-                                    } label: {
-                                        Label("Remove", systemImage: "trash")
-                                    }
+                                Button(role: .destructive) {
+                                    store.bookmarks.removeAll { $0.id == bookmark.id }
+                                } label: {
+                                    Label("Remove", systemImage: "trash")
                                 }
                             }
                         }
                     }
-                    .frame(maxWidth: 560)
+                    .padding(.top, 6)
                 }
-                Spacer(minLength: 24)
             }
             .padding(.horizontal, 20)
+            .padding(.top, 20)
+            .padding(.bottom, 24)
+            .frame(maxWidth: 620, alignment: .leading)
             .frame(maxWidth: .infinity)
         }
         .scrollDismissesKeyboard(.immediately)
-        .background(
-            LinearGradient(
-                colors: isPrivate
-                    ? [Color.purple.opacity(0.22), Color(.systemBackground)]
-                    : [Color(.systemBackground), Color(.systemBackground)],
-                startPoint: .top, endPoint: .center
-            )
-            .ignoresSafeArea()
-        )
+        .background(Color.black.ignoresSafeArea())
+    }
+}
+
+private struct SectionHeader: View {
+    let title: String
+
+    var body: some View {
+        Text(title)
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .padding(.top, 26)
+            .padding(.bottom, 4)
+    }
+}
+
+private struct HomeTabRow: View {
+    @EnvironmentObject private var store: BrowserStore
+    @ObservedObject var tab: BrowserTab
+
+    var body: some View {
+        HStack(spacing: 12) {
+            Button { store.select(tab) } label: {
+                HStack(spacing: 12) {
+                    SiteIcon(url: tab.url, title: tab.displayTitle, size: 22)
+                    Text(tab.displayTitle)
+                        .lineLimit(1)
+                        .foregroundStyle(.primary)
+                    Spacer(minLength: 0)
+                }
+                .padding(.vertical, 11)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            Button { store.close(tab) } label: {
+                Image(systemName: "xmark")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+                    .frame(width: 32, height: 32)
+            }
+            .buttonStyle(.plain)
+        }
+        .overlay(alignment: .bottom) { Divider() }
     }
 }
 
 struct FavoriteTile: View {
-    let title: String
+    let bookmark: Bookmark
 
     var body: some View {
-        VStack(spacing: 7) {
-            LetterIcon(title: title, size: 56)
-            Text(title)
+        VStack(spacing: 6) {
+            SiteIcon(url: bookmark.url, title: bookmark.title, size: 52)
+            Text(bookmark.title)
                 .font(.caption)
                 .lineLimit(1)
-                .foregroundStyle(.primary)
+                .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity)
     }
 }
 
-/// A coloured tile with the site's first letter: no favicon downloads needed.
+/// The site's own icon (fetched once, then cached by iOS), or its first letter.
+struct SiteIcon: View {
+    let url: URL?
+    let title: String
+    var size: CGFloat = 22
+
+    var body: some View {
+        ZStack {
+            RoundedRectangle(cornerRadius: size * 0.24, style: .continuous)
+                .fill(Color(white: 0.11))
+            if let host = url?.host(), let iconURL = URL(string: "https://icons.duckduckgo.com/ip3/\(host).ico") {
+                AsyncImage(url: iconURL) { phase in
+                    if let image = phase.image {
+                        image.resizable().scaledToFit().padding(size * 0.2)
+                    } else {
+                        letter
+                    }
+                }
+            } else {
+                letter
+            }
+        }
+        .frame(width: size, height: size)
+    }
+
+    private var letter: some View {
+        Text(String(title.first ?? "•").uppercased())
+            .font(.system(size: size * 0.42, weight: .semibold))
+            .foregroundStyle(.secondary)
+    }
+}
+
+/// A plain grey tile with the site's first letter.
 struct LetterIcon: View {
     let title: String
     var size: CGFloat = 40
 
-    private static let palette: [Color] = [.orange, .red, .pink, .purple, .indigo, .blue, .teal, .green, .brown]
-
-    private var color: Color {
-        let sum = title.unicodeScalars.reduce(0) { $0 &+ Int($1.value) }
-        return Self.palette[abs(sum) % Self.palette.count]
-    }
-
     var body: some View {
         Text(String(title.first ?? "•").uppercased())
-            .font(.system(size: size * 0.45, weight: .semibold, design: .rounded))
-            .foregroundStyle(.white)
+            .font(.system(size: size * 0.42, weight: .semibold))
+            .foregroundStyle(.secondary)
             .frame(width: size, height: size)
-            .background(color.gradient, in: RoundedRectangle(cornerRadius: size * 0.26, style: .continuous))
+            .background(Color(white: 0.11), in: RoundedRectangle(cornerRadius: size * 0.24, style: .continuous))
     }
 }
 
 extension Color {
-    /// Nox's moonlight gold.
-    static let nox = Color(red: 0.95, green: 0.76, blue: 0.31)
+    /// Nox's one accent colour: the blue dot from the icon.
+    static let nox = Color(red: 0.30, green: 0.49, blue: 1.0)
 }
 
 struct NoxMark: View {
