@@ -78,7 +78,7 @@ struct HomeView: View {
             LinearGradient(
                 colors: isPrivate
                     ? [Color.purple.opacity(0.22), Color(.systemBackground)]
-                    : [Color.kite.opacity(0.13), Color(.systemBackground)],
+                    : [Color(.systemBackground), Color(.systemBackground)],
                 startPoint: .top, endPoint: .center
             )
             .ignoresSafeArea()
@@ -123,8 +123,10 @@ struct LetterIcon: View {
 }
 
 extension Color {
-    /// Kite's sky blue.
-    static let kite = Color(red: 0.18, green: 0.48, blue: 1.0)
+    /// Kite's vermilion.
+    static let kite = Color(red: 0.90, green: 0.26, blue: 0.16)
+    /// The paper the kite flies over.
+    static let paper = Color(red: 0.953, green: 0.937, blue: 0.902)
 }
 
 /// The kite from the app icon, drawn as a shape so it stays crisp at any size.
@@ -154,9 +156,8 @@ struct KiteMark: View {
                     .font(.system(size: size * 0.45, weight: .bold))
             } else {
                 KiteGlyph()
-                    .fill(.white)
+                    .fill(Color.kite)
                     .frame(width: size * 0.46, height: size * 0.5)
-                    .shadow(color: .black.opacity(0.15), radius: 2, y: 1)
             }
         }
         .foregroundStyle(.white)
@@ -165,12 +166,15 @@ struct KiteMark: View {
             LinearGradient(
                 colors: isPrivate
                     ? [.purple, .indigo]
-                    : [Color(red: 0.36, green: 0.77, blue: 1.0), Color(red: 0.16, green: 0.38, blue: 0.94)],
+                    : [Color.paper, Color.paper],
                 startPoint: .topLeading, endPoint: .bottomTrailing
             ),
             in: RoundedRectangle(cornerRadius: size * 0.27, style: .continuous)
         )
-        .shadow(color: Color.kite.opacity(isPrivate ? 0 : 0.3), radius: 12, y: 6)
+        .overlay(
+            RoundedRectangle(cornerRadius: size * 0.27, style: .continuous)
+                .stroke(Color.primary.opacity(0.15), lineWidth: 1)
+        )
     }
 }
 

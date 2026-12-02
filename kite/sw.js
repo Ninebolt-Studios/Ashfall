@@ -1,5 +1,5 @@
 // Kite: opens instantly, even offline. Serves the saved copy first, then quietly updates it.
-const CACHE = 'kite-v1';
+const CACHE = 'kite-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'kite-touch.png', 'kite-192.png', 'kite-512.png'];
 
 self.addEventListener('install', (e) => {
