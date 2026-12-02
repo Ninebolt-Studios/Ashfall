@@ -26,7 +26,7 @@ struct ContentView: View {
                 }
             }
             .environmentObject(store)
-            .tint(.nox)
+            .tint(.atlas)
             .preferredColorScheme(.dark)
         }
         .onChange(of: scenePhase) {
@@ -94,7 +94,7 @@ struct BrowserScreen: View {
         .animation(.snappy, value: tab.readerUnavailable)
         .sheet(item: $tab.readerArticle) { article in
             ReaderView(article: article) { url in store.open(url) }
-                .tint(.nox)
+                .tint(.atlas)
                 .preferredColorScheme(.dark)
         }
     }

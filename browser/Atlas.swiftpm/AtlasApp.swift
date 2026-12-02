@@ -1,14 +1,14 @@
 import SwiftUI
 
 @main
-struct NoxApp: App {
+struct AtlasApp: App {
     @StateObject private var store = BrowserStore()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(store)
-                .tint(.nox)
+                .tint(.atlas)
                 .preferredColorScheme(.dark)
         }
         .commands {
