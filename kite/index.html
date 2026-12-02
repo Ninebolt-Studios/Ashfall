@@ -130,6 +130,38 @@
   .go svg { width: 18px; height: 18px; }
   .has-text .go { opacity: 1; transform: none; pointer-events: auto; }
   .go:active { transform: scale(.94); }
+  .dockrow { display: flex; gap: 10px; align-items: center; }
+  .dockrow .field { flex: 1; min-width: 0; }
+  .tabsbtn {
+    width: 54px; height: 54px; flex: none; display: grid; place-items: center;
+    background: var(--field); border: 1.5px solid var(--rule-strong); border-radius: 12px;
+    transition: transform .1s;
+  }
+  .tabsbtn:active { transform: scale(.94); }
+  .tabsbtn span {
+    min-width: 24px; height: 24px; padding: 0 4px; display: grid; place-items: center;
+    border: 1.8px solid var(--ink); border-radius: 6px; font: 600 12.5px/1 var(--mono);
+  }
+  .tabsbtn.bump span { animation: bump .35s ease; }
+  @keyframes bump { 40% { transform: scale(1.25); color: var(--kite); border-color: var(--kite); } }
+
+  .fav { width: 20px; height: 20px; flex: none; border-radius: 5px; align-self: center; object-fit: contain; }
+  .fav.letter { display: grid; place-items: center; background: var(--ink); color: var(--paper); font: 600 11px/1 var(--mono); }
+  .fav.q { display: grid; place-items: center; color: var(--ink-3); }
+  .fav.q svg { width: 15px; height: 15px; }
+  .tabrow { position: relative; display: flex; align-items: center; border-bottom: 1px solid var(--rule); overflow: hidden; touch-action: pan-y; }
+  .tabrow .row { border-bottom: 0; align-items: center; transition: transform .2s ease; }
+  .tabrow .row .t { font-size: 17px; }
+  .tabrow .x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink-3); font-size: 20px; }
+  .tabrow .x:active { color: var(--kite); }
+  .tabrow.gone { animation: gone .22s ease forwards; }
+  @keyframes gone { to { opacity: 0; transform: translateX(-30%); max-height: 0; } }
+  .tabs-foot { display: flex; gap: 12px; margin-top: 18px; }
+  .tabs-foot button { flex: 1; height: 50px; border-radius: 10px; font-weight: 600; text-align: center; }
+  .tabs-foot .ghost { border: 1.5px solid var(--rule-strong); color: var(--kite); }
+  .tabs-foot .solid { background: var(--ink); color: var(--paper); }
+  .empty { color: var(--ink-2); padding: 22px 2px; border-bottom: 1px solid var(--rule); }
+
   .bar { display: flex; align-items: center; gap: 4px; margin-top: 8px; color: var(--ink-2); flex-wrap: wrap; }
   .bar button { padding: 6px 4px; }
   .bar button:active { color: var(--ink); }
@@ -226,14 +258,17 @@
 
   <div class="dock" id="dock">
     <div class="suggest" id="suggest" role="listbox" aria-label="Suggestions"></div>
+    <div class="dockrow">
     <form class="field" id="form" autocomplete="off" role="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>
-      <input id="q" type="search" inputmode="search" enterkeyhint="go" placeholder="Search, or type an address"
-             autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search, or type an address">
+      <input id="q" type="search" inputmode="search" enterkeyhint="go" placeholder="Search or type a URL"
+             autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Search or type a URL">
       <button type="submit" class="go" aria-label="Go">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
       </button>
     </form>
+    <button type="button" class="tabsbtn" id="tabsBtn" aria-label="Tabs"><span id="tabCount">0</span></button>
+    </div>
     <div class="bar mono">
       <button type="button" id="engineBtn"></button><span class="dot">·</span>
       <button type="button" id="privateBtn" aria-pressed="false">private</button><span class="dot">·</span>
@@ -251,13 +286,13 @@
       </div>
     </section>
 
+    <div id="tabsWrap">
+      <div class="head"><h2>Tabs</h2><button class="mono" id="allTabs">see all</button></div>
+      <ul id="tabsPreview"></ul>
+    </div>
     <div class="head"><h2>Favorites</h2><button class="mono" id="editBtn">edit</button></div>
     <ol id="favs"></ol>
 
-    <div id="recentWrap">
-      <div class="head"><h2>Recent</h2><button class="mono" id="clearRecent">clear</button></div>
-      <ul id="recent"></ul>
-    </div>
   </main>
 </div>
 
@@ -274,10 +309,20 @@
   <div id="shortcuts"></div>
   <p class="note">Type a keyword, a space, then what you're looking for.</p>
   <h4>Privacy</h4>
-  <button class="opt danger" id="clearAll">Clear recent</button>
+  <button class="opt danger" id="clearAll">Clear history</button>
   <button class="opt danger" id="resetFavs">Reset favorites</button>
   <button class="opt" id="howBtn"><span>Add kite to the Home Screen</span><span class="mono" style="color:var(--ink-3)">→</span></button>
   <p class="note">Everything stays on this device. Private mode keeps nothing.</p>
+</div>
+
+<div class="sheet" id="tabsSheet" role="dialog" aria-modal="true" aria-labelledby="tabsTitle">
+  <div class="sheet-head"><h3 id="tabsTitle">Tabs</h3><button data-close>Done</button></div>
+  <ul id="tabList"></ul>
+  <p class="note" id="tabsNote">Swipe a tab left to close it. Tabs reload when you open them.</p>
+  <div class="tabs-foot">
+    <button type="button" class="ghost" id="closeAll">Close all</button>
+    <button type="button" class="solid" id="newTab">New tab</button>
+  </div>
 </div>
 
 <div class="sheet" id="addSheet" role="dialog" aria-modal="true" aria-labelledby="addTitle">
@@ -342,6 +387,8 @@
     engine: ENGINES[store.get('engine')] ? store.get('engine') : 'ddg',
     favs: store.get('favs', DEFAULT_FAVS),
     recent: store.get('recent', []),
+    tabs: store.get('tabs', []),
+    ptabs: [],
     liveSuggest: store.get('liveSuggest', true),
     newTab: store.get('newTab', false),
     priv: store.get('private', false),
@@ -387,8 +434,29 @@
     store.set('recent', state.recent);
   }
 
+  // ---------- Tabs: every page you open becomes a tab you can come back to ----------
+  const tabList = () => (state.priv ? state.ptabs : state.tabs);
+  function saveTabs() { if (!state.priv) store.set('tabs', state.tabs); }
+  function addTab(target) {
+    const list = tabList().filter((t) => t.url !== target.url);
+    const prev = tabList().find((t) => t.url === target.url);
+    const via = target.via || prev?.via || (target.kind === 'search' ? resolveVia(target.url) : '');
+    list.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), kind: target.kind, label: target.label, url: target.url, via, t: Date.now() });
+    if (list.length > 40) list.length = 40;
+    if (state.priv) state.ptabs = list; else state.tabs = list;
+    saveTabs();
+    const b = $('tabsBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+  }
+  function closeTab(id) {
+    if (state.priv) state.ptabs = state.ptabs.filter((t) => t.id !== id);
+    else state.tabs = state.tabs.filter((t) => t.id !== id);
+    saveTabs(); renderTabs();
+  }
+
   function go(target, { skipRemember = false } = {}) {
     if (!target) return;
+    addTab(target);
+    renderTabs();
     if (!skipRemember) remember({ kind: target.kind, label: target.label, url: target.url, t: Date.now() });
     q.blur();
     setTimeout(() => { q.value = ''; onInput(); }, 400);
@@ -428,7 +496,7 @@
     $('privateBtn').setAttribute('aria-pressed', String(state.priv));
     $('privateBtn').textContent = state.priv ? 'private: on' : 'private';
     $('engineBtn').textContent = ENGINES[state.engine].name.toLowerCase();
-    q.placeholder = state.priv ? 'Search privately' : 'Search, or type an address';
+    q.placeholder = state.priv ? 'Search privately' : 'Search or type a URL';
   }
 
   // ---------- Favorites ----------
@@ -467,19 +535,108 @@
   $('favs').addEventListener('contextmenu', (e) => e.preventDefault());
   $('editBtn').addEventListener('click', () => { state.editing = !state.editing; renderFavs(); });
 
-  // ---------- Recent ----------
-  function renderRecent() {
-    const items = state.recent.slice(0, 8);
-    $('recentWrap').hidden = state.priv || items.length === 0;
-    $('recent').innerHTML = items.map((r, i) => itemRow(r, i)).join('');
+  // ---------- Tab rendering ----------
+  function tabIcon(t) {
+    if (t.kind === 'search') return `<span class="fav q">${ICON_Q}</span>`;
+    const host = hostOf(t.url);
+    const letter = esc(([...host][0] || '•').toUpperCase());
+    return `<img class="fav" alt="" loading="lazy" src="https://icons.duckduckgo.com/ip3/${encodeURIComponent(host)}.ico" data-letter="${letter}">`;
   }
-  $('recent').addEventListener('click', (e) => {
-    const use = e.target.closest('[data-use]');
-    if (use) { setQuery(use.dataset.use + ' '); return; }
-    const row = e.target.closest('.row');
-    if (row) { const r = state.recent[+row.dataset.i]; go({ kind: r.kind, label: r.label, url: r.url }); }
+  function tabRow(t) {
+    const meta = t.kind === 'search' ? (t.via || resolveVia(t.url) || 'search').toLowerCase() : ago(t.t);
+    return `<li class="tabrow" data-id="${t.id}">
+      <button class="row" data-open="${t.id}">${tabIcon(t)}<span class="t">${esc(t.label)}</span><span class="m mono">${esc(meta)}</span></button>
+      <button class="x" data-closetab="${t.id}" aria-label="Close tab">×</button></li>`;
+  }
+  function resolveVia(url) {
+    const host = hostOf(url);
+    if (/[?&]ia=images/.test(url)) return 'images';
+    const en = Object.values(ENGINES).find((e) => hostOf(e.url.replace('%s', '')) === host);
+    if (en) return en.name.toLowerCase();
+    const sc = SHORTCUTS.find((s) => hostOf(s.url.replace('%s', '')) === host);
+    return sc ? sc.name.toLowerCase() : '';
+  }
+  // Swap a favicon that fails to load for a plain letter.
+  document.addEventListener('error', (e) => {
+    const img = e.target;
+    if (!(img instanceof HTMLImageElement) || !img.classList.contains('fav')) return;
+    const span = document.createElement('span');
+    span.className = 'fav letter'; span.textContent = img.dataset.letter || '•';
+    img.replaceWith(span);
+  }, true);
+
+  function renderTabs() {
+    const list = tabList();
+    $('tabCount').textContent = list.length > 99 ? '∞' : list.length;
+    $('tabsWrap').hidden = list.length === 0;
+    $('allTabs').textContent = list.length > 3 ? `see all ${list.length}` : 'see all';
+    $('tabsPreview').innerHTML = list.slice(0, 3).map(tabRow).join('');
+    $('tabList').innerHTML = list.length ? list.map(tabRow).join('') : `<li class="empty">No tabs open. Search or tap a favorite to open one.</li>`;
+    $('closeAll').disabled = list.length === 0;
+    $('tabsTitle').textContent = state.priv ? 'Private tabs' : 'Tabs';
+  }
+  const renderRecent = renderTabs;
+
+  function openTab(id) {
+    const t = tabList().find((x) => x.id === id);
+    if (!t) return;
+    closeSheet();
+    go({ kind: t.kind, label: t.label, url: t.url }, { skipRemember: true });
+  }
+  function onTabClick(e) {
+    const x = e.target.closest('[data-closetab]');
+    if (x) {
+      const li = x.closest('.tabrow');
+      li.classList.add('gone');
+      setTimeout(() => closeTab(x.dataset.closetab), 200);
+      return;
+    }
+    const o = e.target.closest('[data-open]');
+    if (o) openTab(o.dataset.open);
+  }
+  $('tabsPreview').addEventListener('click', onTabClick);
+  $('tabList').addEventListener('click', onTabClick);
+
+  // Swipe a tab left to close it.
+  function swipeToClose(container) {
+    let row = null, x0 = 0, y0 = 0, dx = 0, swiping = false;
+    container.addEventListener('touchstart', (e) => {
+      row = e.target.closest('.tabrow'); if (!row) return;
+      x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; dx = 0; swiping = false;
+    }, { passive: true });
+    container.addEventListener('touchmove', (e) => {
+      if (!row) return;
+      const mx = e.touches[0].clientX - x0, my = e.touches[0].clientY - y0;
+      if (!swiping && Math.abs(mx) > 12 && Math.abs(mx) > Math.abs(my)) swiping = true;
+      if (!swiping) return;
+      dx = Math.min(0, mx);
+      const btn = row.querySelector('.row');
+      btn.style.transition = 'none'; btn.style.transform = `translateX(${dx}px)`; btn.style.opacity = String(1 + dx / 300);
+    }, { passive: true });
+    container.addEventListener('touchend', () => {
+      if (!row) return;
+      const btn = row.querySelector('.row');
+      btn.style.transition = ''; btn.style.opacity = '';
+      if (swiping && dx < -90) {
+        btn.style.transform = 'translateX(-100%)';
+        const id = row.dataset.id, r = row;
+        setTimeout(() => { r.classList.add('gone'); setTimeout(() => closeTab(id), 200); }, 120);
+      } else btn.style.transform = '';
+      if (swiping) { const stop = (ev) => { ev.stopPropagation(); ev.preventDefault(); }; container.addEventListener('click', stop, { capture: true, once: true }); setTimeout(() => container.removeEventListener('click', stop, true), 400); }
+      row = null;
+    });
+  }
+  swipeToClose($('tabList'));
+  swipeToClose($('tabsPreview'));
+
+  const openTabs = () => { renderTabs(); openSheet('tabsSheet'); };
+  $('tabsBtn').addEventListener('click', openTabs);
+  $('allTabs').addEventListener('click', openTabs);
+  $('closeAll').addEventListener('click', () => {
+    if (state.priv) state.ptabs = []; else state.tabs = [];
+    saveTabs(); renderTabs(); toast('All tabs closed');
   });
-  $('clearRecent').addEventListener('click', () => { state.recent = []; store.set('recent', []); renderRecent(); toast('Recent cleared'); });
+  $('newTab').addEventListener('click', () => { closeSheet(); setTimeout(() => q.focus(), 340); });
 
   // ---------- Typing & suggestions ----------
   let suggestions = [], live = [], liveSeq = 0, liveTimer;
@@ -561,7 +718,8 @@
   // Hardware keyboard: / or ⌘L to search, 1–9 to open a favorite.
   document.addEventListener('keydown', (e) => {
     if (document.activeElement?.tagName === 'INPUT' || openId) return;
-    if (e.key === '/' || ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'l')) { e.preventDefault(); q.focus(); return; }
+    if (e.key === '/' || ((e.metaKey || e.ctrlKey) && /^[lt]$/i.test(e.key))) { e.preventDefault(); q.focus(); return; }
+    if ((e.metaKey || e.ctrlKey) && e.shiftKey && e.key === '\\') { e.preventDefault(); openTabs(); return; }
     if (/^[1-9]$/.test(e.key) && !e.metaKey && !e.ctrlKey && state.favs[+e.key - 1]) {
       const f = state.favs[+e.key - 1];
       go({ url: f.url, kind: 'site', label: hostOf(f.url) }, { skipRemember: true });
@@ -623,7 +781,7 @@
   });
   $('suggestToggle').addEventListener('click', () => { state.liveSuggest = !state.liveSuggest; store.set('liveSuggest', state.liveSuggest); renderSettings(); });
   $('newTabToggle').addEventListener('click', () => { state.newTab = !state.newTab; store.set('newTab', state.newTab); renderSettings(); });
-  $('clearAll').addEventListener('click', () => { state.recent = []; store.set('recent', []); renderRecent(); toast('Recent cleared'); });
+  $('clearAll').addEventListener('click', () => { state.recent = []; store.set('recent', []); toast('History cleared'); });
   $('resetFavs').addEventListener('click', () => { state.favs = DEFAULT_FAVS.slice(); store.set('favs', state.favs); renderFavs(); toast('Favorites reset'); });
   $('howBtn').addEventListener('click', () => openSheet('howSheet'));
 
@@ -649,6 +807,7 @@
 
   $('privateBtn').addEventListener('click', () => {
     state.priv = !state.priv; store.set('private', state.priv);
+    if (!state.priv) state.ptabs = [];
     live = [];
     renderTop(); renderRecent(); renderSuggestions();
     toast(state.priv ? 'Private on. Nothing is saved.' : 'Private off');
