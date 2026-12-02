@@ -1,5 +1,5 @@
 // Nox: opens instantly, even offline. Serves the saved copy first, then quietly updates it.
-const CACHE = 'nox-v1';
+const CACHE = 'nox-v2';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'nox-touch.png', 'nox-192.png', 'nox-512.png'];
 
 self.addEventListener('install', (e) => {
