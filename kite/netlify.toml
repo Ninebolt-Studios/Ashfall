@@ -1,4 +1,4 @@
-# Kite: published as its own Netlify site from this folder.
+# Nox: published as its own Netlify site from this folder.
 [build]
   publish = "."
   command = ""
@@ -8,7 +8,7 @@
   for = "/*.mobileconfig"
   [headers.values]
     Content-Type = "application/x-apple-aspen-config"
-    Content-Disposition = "attachment; filename=\"Kite.mobileconfig\""
+    Content-Disposition = "attachment; filename=\"Nox.mobileconfig\""
 
 # Always check for a fresh service worker so updates arrive right away.
 [[headers]]

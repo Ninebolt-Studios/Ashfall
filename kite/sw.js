@@ -1,6 +1,6 @@
-// Kite: opens instantly, even offline. Serves the saved copy first, then quietly updates it.
-const CACHE = 'kite-v3';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'kite-touch.png', 'kite-192.png', 'kite-512.png'];
+// Nox: opens instantly, even offline. Serves the saved copy first, then quietly updates it.
+const CACHE = 'nox-v1';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'nox-touch.png', 'nox-192.png', 'nox-512.png'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
