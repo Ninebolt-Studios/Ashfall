@@ -1,14 +1,15 @@
 import SwiftUI
 
 @main
-struct KiteApp: App {
+struct NoxApp: App {
     @StateObject private var store = BrowserStore()
 
     var body: some Scene {
         WindowGroup {
             ContentView()
                 .environmentObject(store)
-                .tint(.kite)
+                .tint(.nox)
+                .preferredColorScheme(.dark)
         }
         .commands {
             BrowserCommands(store: store)
