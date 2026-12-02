@@ -3,29 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>kite</title>
-<meta name="description" content="kite: a small, quiet search browser.">
+<title>Nox</title>
+<meta name="description" content="Nox: a small, quiet search browser.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="kite">
-<meta name="theme-color" content="#f3efe6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Nox">
+<meta name="theme-color" content="#000000">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="kite-touch.png">
-<link rel="icon" type="image/png" href="kite-192.png">
+<link rel="apple-touch-icon" href="nox-touch.png">
+<link rel="icon" type="image/png" href="nox-192.png">
 <style>
   :root {
-    --paper: #f3efe6;
-    --field: #fbf9f4;
-    --ink: #1b1a17;
-    --ink-2: #6a6458;
-    --ink-3: #a39d90;
-    --rule: rgba(27, 26, 23, .13);
-    --rule-strong: rgba(27, 26, 23, .85);
-    --kite: #e5432a;
-    --press: rgba(27, 26, 23, .05);
+    --paper: #000;
+    --field: #0c0c0d;
+    --ink: #f3f2ef;
+    --ink-2: #9b9a96;
+    --ink-3: #5d5c59;
+    --rule: rgba(255, 255, 255, .09);
+    --rule-strong: rgba(255, 255, 255, .26);
+    --accent: #f2c14e;
+    --press: rgba(255, 255, 255, .05);
     --serif: "New York", ui-serif, "Iowan Old Style", Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", system-ui, sans-serif;
     --mono: ui-monospace, "SF Mono", Menlo, monospace;
@@ -33,21 +32,13 @@
     --safe-b: env(safe-area-inset-bottom, 0px);
     --safe-l: env(safe-area-inset-left, 0px);
     --safe-r: env(safe-area-inset-right, 0px);
-    color-scheme: light dark;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --paper: #151412; --field: #1d1b18; --ink: #ece7dc; --ink-2: #a19a8c; --ink-3: #6b665c;
-      --rule: rgba(236, 231, 220, .13); --rule-strong: rgba(236, 231, 220, .8);
-      --kite: #ff5a3c; --press: rgba(236, 231, 220, .06);
-    }
-  }
-  /* Private: night sky, whatever the system theme. */
-  body.private {
-    --paper: #16151f; --field: #1e1c2a; --ink: #e9e5f3; --ink-2: #a29db6; --ink-3: #6c6782;
-    --rule: rgba(233, 229, 243, .13); --rule-strong: rgba(233, 229, 243, .8);
-    --kite: #b49cff; --press: rgba(233, 229, 243, .06);
     color-scheme: dark;
+  }
+  /* Private: a deep blue night, so you always know you're in it. */
+  body.private {
+    --paper: #03050d; --field: #0a0e1c; --ink: #e8ecf8; --ink-2: #8f97b0; --ink-3: #565d74;
+    --rule: rgba(160, 180, 255, .11); --rule-strong: rgba(160, 180, 255, .32);
+    --accent: #8fb0ff; --press: rgba(160, 180, 255, .06);
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -76,7 +67,7 @@
   .mast { display: flex; align-items: flex-end; justify-content: space-between; padding-bottom: 14px; border-bottom: 1.5px solid var(--rule-strong); }
   .word { display: flex; align-items: center; gap: 10px; font: 600 40px/1 var(--serif); letter-spacing: -.025em; }
   .word svg { width: 30px; height: 30px; flex: none; transform: translateY(2px); }
-  .word .tag { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--kite); border: 1px solid currentColor; border-radius: 4px; padding: 4px 5px 3px; transform: translateY(-4px); }
+  .word .tag { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); border: 1px solid currentColor; border-radius: 4px; padding: 4px 5px 3px; transform: translateY(-4px); }
   .date { color: var(--ink-2); padding-bottom: 4px; text-transform: lowercase; }
 
   /* ---------- Lists ---------- */
@@ -92,18 +83,18 @@
     transition: background-color .12s;
   }
   .row:active { background: var(--press); }
-  .row .n { color: var(--kite); width: 20px; flex: none; }
+  .row .n { color: var(--accent); width: 20px; flex: none; }
   .row .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; }
   .row .m { color: var(--ink-3); flex: none; max-width: 48%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .row .ic { width: 20px; flex: none; color: var(--ink-3); align-self: center; display: grid; }
   .row .ic svg { width: 14px; height: 14px; }
   .row .use { flex: none; align-self: center; color: var(--ink-3); width: 32px; height: 28px; margin: -6px -6px -6px 0; display: grid; place-items: center; }
   .row .use svg { width: 15px; height: 15px; }
-  .row .del { display: none; color: var(--kite); flex: none; }
+  .row .del { display: none; color: var(--accent); flex: none; }
   .editing .row .m { display: none; }
   .editing .row .del { display: inline; }
   .row.add .n, .row.add .t { color: var(--ink-2); }
-  mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--kite); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  mark { background: none; color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 3px; }
 
   /* ---------- Install tip ---------- */
   .tip { margin-top: 20px; padding: 14px 16px; border: 1.5px solid var(--rule-strong); border-radius: 12px; display: grid; gap: 4px; }
@@ -111,7 +102,7 @@
   .tip p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
   .tip .share { display: inline-block; width: 15px; height: 15px; vertical-align: -2px; }
   .tip .actions { display: flex; gap: 18px; margin-top: 8px; }
-  .tip .actions button, .tip .actions a { color: var(--kite); font-weight: 600; font-size: 14.5px; text-decoration: none; }
+  .tip .actions button, .tip .actions a { color: var(--accent); font-weight: 600; font-size: 14.5px; text-decoration: none; }
   .tip .actions .quiet { color: var(--ink-2); font-weight: 400; }
 
   /* ---------- Search (bottom on phones, in thumb reach) ---------- */
@@ -121,7 +112,7 @@
     background: var(--field); border: 1.5px solid var(--rule-strong); border-radius: 12px;
     transition: border-color .15s, box-shadow .15s;
   }
-  .field:focus-within { border-color: var(--kite); box-shadow: 0 0 0 3px color-mix(in srgb, var(--kite) 18%, transparent); }
+  .field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
   .field > svg { width: 18px; height: 18px; color: var(--ink-2); flex: none; }
   .field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; font-size: 17px; -webkit-user-select: text; user-select: text; }
   .field input::placeholder { color: var(--ink-3); }
@@ -143,7 +134,7 @@
     border: 1.8px solid var(--ink); border-radius: 6px; font: 600 12.5px/1 var(--mono);
   }
   .tabsbtn.bump span { animation: bump .35s ease; }
-  @keyframes bump { 40% { transform: scale(1.25); color: var(--kite); border-color: var(--kite); } }
+  @keyframes bump { 40% { transform: scale(1.25); color: var(--accent); border-color: var(--accent); } }
 
   .fav { width: 20px; height: 20px; flex: none; border-radius: 5px; align-self: center; object-fit: contain; }
   .fav.letter { display: grid; place-items: center; background: var(--ink); color: var(--paper); font: 600 11px/1 var(--mono); }
@@ -153,12 +144,12 @@
   .tabrow .row { border-bottom: 0; align-items: center; transition: transform .2s ease; }
   .tabrow .row .t { font-size: 17px; }
   .tabrow .x { flex: none; width: 44px; height: 44px; display: grid; place-items: center; color: var(--ink-3); font-size: 20px; }
-  .tabrow .x:active { color: var(--kite); }
+  .tabrow .x:active { color: var(--accent); }
   .tabrow.gone { animation: gone .22s ease forwards; }
   @keyframes gone { to { opacity: 0; transform: translateX(-30%); max-height: 0; } }
   .tabs-foot { display: flex; gap: 12px; margin-top: 18px; }
   .tabs-foot button { flex: 1; height: 50px; border-radius: 10px; font-weight: 600; text-align: center; }
-  .tabs-foot .ghost { border: 1.5px solid var(--rule-strong); color: var(--kite); }
+  .tabs-foot .ghost { border: 1.5px solid var(--rule-strong); color: var(--accent); }
   .tabs-foot .solid { background: var(--ink); color: var(--paper); }
   .empty { color: var(--ink-2); padding: 22px 2px; border-bottom: 1px solid var(--rule); }
 
@@ -166,7 +157,7 @@
   .bar button { padding: 6px 4px; }
   .bar button:active { color: var(--ink); }
   .bar .dot { color: var(--ink-3); }
-  .bar .on { color: var(--kite); }
+  .bar .on { color: var(--accent); }
 
   .suggest {
     position: absolute; left: 0; right: 0; bottom: calc(100% - 6px);
@@ -206,28 +197,28 @@
   }
   .sheet-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 12px; border-bottom: 1.5px solid var(--rule-strong); }
   .sheet-head h3 { margin: 0; font: 600 26px/1 var(--serif); letter-spacing: -.02em; }
-  .sheet-head button { color: var(--kite); font-weight: 600; padding: 4px 0 4px 12px; }
+  .sheet-head button { color: var(--accent); font-weight: 600; padding: 4px 0 4px 12px; }
   .sheet h4 { margin: 22px 0 2px; font: italic 400 17px/1.2 var(--serif); color: var(--ink-2); }
   .opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 12px 2px; border-bottom: 1px solid var(--rule); }
   .opt:active { background: var(--press); }
   .opt small { display: block; color: var(--ink-2); font-size: 13.5px; }
-  .opt .mark { color: var(--kite); visibility: hidden; }
+  .opt .mark { color: var(--accent); visibility: hidden; }
   .opt[aria-checked="true"] .mark { visibility: visible; }
   .opt .state { color: var(--ink-3); }
-  .opt[aria-checked="true"] .state { color: var(--kite); }
-  .opt.danger { color: var(--kite); }
+  .opt[aria-checked="true"] .state { color: var(--accent); }
+  .opt.danger { color: var(--accent); }
   .sc { display: flex; gap: 14px; padding: 10px 2px; border-bottom: 1px solid var(--rule); align-items: baseline; }
-  .sc .k { color: var(--kite); width: 34px; flex: none; }
+  .sc .k { color: var(--accent); width: 34px; flex: none; }
   .sc span:nth-child(2) { flex: 1; }
   .sc .ex { color: var(--ink-3); }
   .note { color: var(--ink-2); font-size: 14px; margin: 12px 2px 0; }
   .input { display: block; width: 100%; padding: 13px 2px; border: 0; border-bottom: 1px solid var(--rule); background: transparent; outline: 0; font-size: 17px; -webkit-user-select: text; user-select: text; }
-  .input:focus { border-bottom-color: var(--kite); }
+  .input:focus { border-bottom-color: var(--accent); }
   .primary { display: block; width: 100%; height: 50px; margin-top: 20px; border-radius: 10px; background: var(--ink); color: var(--paper); font-weight: 600; text-align: center; }
   .primary:disabled { opacity: .35; }
   .steps { margin: 14px 0 0; padding: 0; counter-reset: s; }
   .steps li { counter-increment: s; display: flex; gap: 14px; padding: 12px 2px; border-bottom: 1px solid var(--rule); }
-  .steps li::before { content: counter(s, decimal-leading-zero); font: 12.5px/1.6 var(--mono); color: var(--kite); flex: none; }
+  .steps li::before { content: counter(s, decimal-leading-zero); font: 12.5px/1.6 var(--mono); color: var(--accent); flex: none; }
   .steps svg { width: 16px; height: 16px; vertical-align: -3px; }
 
   .toast {
@@ -246,11 +237,10 @@
   <header class="mast">
     <div class="word">
       <svg viewBox="0 0 32 32" aria-hidden="true">
-        <path d="M20 2 29 13 14 23 10 8Z" fill="var(--kite)"/>
-        <path d="M20 2 14 23M10 8l19 5" stroke="var(--ink)" stroke-width="1.4" fill="none"/>
-        <path d="M14 23c-.6 3-2.6 3.4-4.2 3.8-1.8.5-3 1.5-3.6 4" stroke="var(--ink)" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        <path d="M19.5 4.2A12 12 0 1 0 28 22.6 10 10 0 0 1 19.5 4.2Z" fill="var(--accent)"/>
+        <path d="M26 4.5l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7Z" fill="var(--accent)"/>
       </svg>
-      <span>kite</span>
+      <span>nox</span>
       <span class="tag" id="privTag" hidden>private</span>
     </div>
     <div class="date mono" id="date"></div>
@@ -278,7 +268,7 @@
 
   <main class="main">
     <section class="tip" id="tip" hidden>
-      <b>Put kite on your Home Screen</b>
+      <b>Put Nox on your Home Screen</b>
       <p>Tap <svg class="share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg> Share, then <b style="font:inherit;color:var(--ink)">Add to Home Screen</b>. It opens full screen, like an app.</p>
       <div class="actions">
         <button type="button" id="tipHow">Show me how</button>
@@ -304,14 +294,15 @@
   <div id="engines"></div>
   <h4>Typing</h4>
   <button class="opt" id="suggestToggle" role="switch"><span>Live suggestions<small>From DuckDuckGo, as you type</small></span><span class="state mono"></span></button>
-  <button class="opt" id="newTabToggle" role="switch"><span>Open sites in Safari<small>Off: they open in kite's viewer</small></span><span class="state mono"></span></button>
+  <button class="opt" id="returnToggle" role="switch"><span>Show tabs when you come back<small>Tapping Done on a site opens your tab list</small></span><span class="state mono"></span></button>
+  <button class="opt" id="newTabToggle" role="switch"><span>Open sites in Safari<small>Off: they open in Nox's viewer</small></span><span class="state mono"></span></button>
   <h4>Shortcuts</h4>
   <div id="shortcuts"></div>
   <p class="note">Type a keyword, a space, then what you're looking for.</p>
   <h4>Privacy</h4>
   <button class="opt danger" id="clearAll">Clear history</button>
   <button class="opt danger" id="resetFavs">Reset favorites</button>
-  <button class="opt" id="howBtn"><span>Add kite to the Home Screen</span><span class="mono" style="color:var(--ink-3)">→</span></button>
+  <button class="opt" id="howBtn"><span>Add Nox to the Home Screen</span><span class="mono" style="color:var(--ink-3)">→</span></button>
   <p class="note">Everything stays on this device. Private mode keeps nothing.</p>
 </div>
 
@@ -340,9 +331,9 @@
     <li><span>Open this page in <b>Safari</b> or <b>Chrome</b>.</span></li>
     <li><span>Tap the Share button <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8"/></svg>. In Safari it's in the toolbar; in Chrome it's next to the address.</span></li>
     <li><span>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</span></li>
-    <li><span>Open kite from the Home Screen. It runs full screen, with no browser bars.</span></li>
+    <li><span>Open Nox from the Home Screen. It runs full screen, with no browser bars.</span></li>
   </ol>
-  <p class="note">Prefer a profile? In Safari, open <a href="Kite.mobileconfig" style="color:var(--kite)">Kite.mobileconfig</a>, tap Allow, then Settings → Profile Downloaded → Install. School-managed iPads usually block profiles; the steps above still work.</p>
+  <p class="note">Prefer a profile? In Safari, open <a href="Nox.mobileconfig" style="color:var(--accent)">Nox.mobileconfig</a>, tap Allow, then Settings → Profile Downloaded → Install. School-managed iPads usually block profiles; the steps above still work.</p>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -391,6 +382,7 @@
     ptabs: [],
     liveSuggest: store.get('liveSuggest', true),
     newTab: store.get('newTab', false),
+    tabsOnReturn: store.get('tabsOnReturn', true),
     priv: store.get('private', false),
     editing: false
   };
@@ -453,6 +445,7 @@
     saveTabs(); renderTabs();
   }
 
+  let returnTimer;
   function go(target, { skipRemember = false } = {}) {
     if (!target) return;
     addTab(target);
@@ -462,6 +455,9 @@
     setTimeout(() => { q.value = ''; onInput(); }, 400);
     if (state.newTab) window.open(target.url, '_blank', 'noopener');
     else location.href = target.url;
+    // When you tap Done on the site, you come back to your tab list, not the start page.
+    if (state.tabsOnReturn) { clearTimeout(returnTimer); returnTimer = setTimeout(() => { if (!openId) { renderTabs(); openSheet('tabsSheet'); } }, 700); }
+    try { sessionStorage.setItem('nox.left', '1'); } catch {}
   }
 
   function ago(t) {
@@ -764,7 +760,7 @@
   function renderSettings() {
     $('engines').innerHTML = Object.entries(ENGINES).map(([k, e]) =>
       `<button class="opt" role="radio" aria-checked="${k === state.engine}" data-engine="${k}"><span>${esc(e.name)}</span><span class="mark mono">✓</span></button>`).join('');
-    for (const [id, on] of [['suggestToggle', state.liveSuggest], ['newTabToggle', state.newTab]]) {
+    for (const [id, on] of [['suggestToggle', state.liveSuggest], ['newTabToggle', state.newTab], ['returnToggle', state.tabsOnReturn]]) {
       $(id).setAttribute('aria-checked', String(on));
       $(id).querySelector('.state').textContent = on ? 'on' : 'off';
     }
@@ -780,6 +776,7 @@
     renderSettings(); renderTop();
   });
   $('suggestToggle').addEventListener('click', () => { state.liveSuggest = !state.liveSuggest; store.set('liveSuggest', state.liveSuggest); renderSettings(); });
+  $('returnToggle').addEventListener('click', () => { state.tabsOnReturn = !state.tabsOnReturn; store.set('tabsOnReturn', state.tabsOnReturn); renderSettings(); });
   $('newTabToggle').addEventListener('click', () => { state.newTab = !state.newTab; store.set('newTab', state.newTab); renderSettings(); });
   $('clearAll').addEventListener('click', () => { state.recent = []; store.set('recent', []); toast('History cleared'); });
   $('resetFavs').addEventListener('click', () => { state.favs = DEFAULT_FAVS.slice(); store.set('favs', state.favs); renderFavs(); toast('Favorites reset'); });
@@ -828,7 +825,12 @@
   $('tipHow').addEventListener('click', () => openSheet('howSheet'));
 
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { renderTop(); renderRecent(); } });
-  window.addEventListener('pageshow', () => { renderTop(); renderRecent(); });
+  window.addEventListener('pageshow', (e) => {
+    renderTop(); renderRecent();
+    // Came back with the Back button (regular browser tab): show the tab list too.
+    let left = false; try { left = sessionStorage.getItem('nox.left') === '1'; sessionStorage.removeItem('nox.left'); } catch {}
+    if (e.persisted && left && state.tabsOnReturn && tabList().length && !openId) openSheet('tabsSheet');
+  });
 
   renderTop(); renderFavs(); renderRecent();
   if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
