@@ -17,6 +17,17 @@
 body.p{--bg:#0b0816;--field:#1a1530;--hi:#a78bfa;--line:rgba(190,170,255,.1);--edge:rgba(190,170,255,.2)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--fg)}
+#wp{position:fixed;inset:0;z-index:-1;background:#000}
+#wp::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,var(--dimw,0))}
+body.wp form,body.wp #tb{background:rgba(28,28,30,.62);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+body.wp{background:transparent}
+body.wp main,body.wp .top,body.wp .bar{text-shadow:0 1px 3px rgba(0,0,0,.55)}
+body.wp .favs button,body.wp .favs a,body.wp h2{color:var(--fg)}
+body.wp .dock{background:none}
+.wps{display:flex;gap:10px;flex-wrap:wrap;padding:8px 0 14px;border-bottom:1px solid var(--line)}
+.wps button{width:44px;height:44px;border-radius:12px;border:1px solid var(--edge)}
+.wps .on{outline:2px solid var(--hi);outline-offset:2px}
+.wps .ph{width:auto;padding:0 14px;font-size:14px;color:var(--fg);background:var(--field)}
 body{font:16px/1.4 -apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none;min-height:100dvh}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 input{font:inherit;color:inherit}
@@ -87,6 +98,7 @@ p.n{color:var(--dim);font-size:13.5px;margin:12px 0 0}
 </style>
 </head>
 <body>
+<div id="wp"></div>
 <div class="app">
   <div class="top"><img src="atlas-192.png" alt="">Atlas<span class="pv m" id="pv" hidden>Private</span></div>
   <main>
@@ -108,6 +120,8 @@ p.n{color:var(--dim);font-size:13.5px;margin:12px 0 0}
   <div class="ft"><button id="ca">Close all</button><button class="w" id="nt">New tab</button></div></div>
 <div class="sh" id="set"><div class="hd"><b>Settings</b><button data-c>Done</button></div>
   <div id="en"></div>
+  <p class="n" style="margin:18px 0 0;color:var(--fg)">Wallpaper</p>
+  <div class="wps" id="wps"></div><input type="file" id="wpf" accept="image/*" hidden>
   <button class="o2" data-k="tabsOnReturn"><span>Show tabs when you come back</span><span class="m"></span></button>
   <button class="o2" data-k="live"><span>Live suggestions</span><span class="m"></span></button>
   <button class="o2" data-k="safari"><span>Open sites in Safari</span><span class="m"></span></button>
@@ -126,9 +140,12 @@ const ls={g(k,d){try{const v=localStorage.getItem('kite.'+k);return v==null?d:JS
 const $=id=>document.getElementById(id),q=$('q');
 const oldFav=ls.g('favs',null);
 const S={e:E[ls.g('engine')]?ls.g('engine'):'ddg',fav:oldFav?oldFav.map(f=>[f.name,f.url]):FAV,tabs:ls.g('tabs',[]),pt:[],hist:ls.g('recent',[]),p:ls.g('private',false),
-  tabsOnReturn:ls.g('tabsOnReturn',true),live:ls.g('live',false),safari:ls.g('newTab',false),ed:false,open:null,sg:[]};
+  wp:ls.g('wp','black'),tabsOnReturn:ls.g('tabsOnReturn',true),live:ls.g('live',false),safari:ls.g('newTab',false),ed:false,open:null,sg:[]};
 const QI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.5-4.5"/></svg>';
-const ico=u=>{const h=host(u);let hn='';try{hn=new URL(u).hostname}catch{}return`<img alt="" loading="lazy" src="https://icons.duckduckgo.com/ip3/${encodeURIComponent(hn)}.ico" onerror="this.replaceWith(document.createTextNode('${(h[0]||'•').toUpperCase().replace(/[^A-Z0-9]/,'•')}'))">`};
+const ico=u=>{const h=host(u);let hn='';try{hn=new URL(u).hostname}catch{}const L=(h[0]||'•').toUpperCase().replace(/[^A-Z0-9]/,'•');
+  return`<img alt="" loading="lazy" src="https://www.google.com/s2/favicons?sz=64&domain=${encodeURIComponent(hn)}" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='https://icons.duckduckgo.com/ip3/${encodeURIComponent(hn)}.ico'}else this.replaceWith(document.createTextNode('${L}'))">`};
+const WP={black:'#000',dusk:'linear-gradient(165deg,#2a2350 0%,#0d0b1c 55%,#000 100%)',ember:'radial-gradient(120% 80% at 20% 0%,#5a2410 0%,#1a0a05 45%,#000 80%)',ocean:'linear-gradient(170deg,#0e3550 0%,#06131d 55%,#000 100%)',forest:'linear-gradient(170deg,#163d27 0%,#08140d 55%,#000 100%)',aurora:'linear-gradient(160deg,#103b3a 0%,#1f1946 45%,#000 100%)'};
+function applyWp(){const el=$('wp');if(S.wp==='photo'){const img=ls.g('wpimg','');el.style.background=img?`#000 url(${img}) center/cover no-repeat`:'#000';el.style.setProperty('--dimw','.38')}else{el.style.background=WP[S.wp]||'#000';el.style.setProperty('--dimw','0')}document.body.classList.toggle('wp',S.wp!=='black')}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const host=u=>{try{return new URL(u).hostname.replace(/^(www|m|en\.m)\./,'')}catch{return u}};
 const isUrl=t=>!/\s/.test(t)&&(/^https?:\/\//i.test(t)||/^[^\s/]+\.[a-z]{2,}(:\d+)?([/?#].*)?$/i.test(t)||/^localhost(:\d+)?/i.test(t));
@@ -141,7 +158,9 @@ function saveTabs(){if(!S.p)ls.s('tabs',S.tabs)}
 let rt;
 // iOS opens a tapped link reliably in its viewer; a script-set location can come up black.
 // So every site opens through a real <a> link.
-function nav(u){const a=document.createElement('a');a.href=u;if(S.safari){a.target='_blank';a.rel='noopener'}document.body.append(a);a.click();a.remove()}
+const APPS=/(^|\.)(youtube\.com|youtu\.be|tiktok\.com|instagram\.com|reddit\.com|x\.com|twitter\.com|pinterest\.com|spotify\.com)$/i;
+const via=u=>{try{return APPS.test(new URL(u).hostname)&&!S.safari?'open.html?u='+encodeURIComponent(u):u}catch{return u}};
+function nav(u){u=via(u);const a=document.createElement('a');a.href=u;if(S.safari){a.target='_blank';a.rel='noopener'}document.body.append(a);a.click();a.remove()}
 function go(t,viaLink){if(!t)return;
   const list=tabs().filter(x=>x.url!==t.u);list.unshift({id:Date.now().toString(36),kind:t.k==='u'?'site':'search',label:t.l,url:t.u,t:Date.now()});list.length=Math.min(list.length,40);
   if(S.p)S.pt=list;else{S.tabs=list;S.hist=[{kind:list[0].kind,label:t.l,url:t.u}].concat(S.hist.filter(h=>h.url!==t.u)).slice(0,80);ls.s('recent',S.hist)}
@@ -151,14 +170,14 @@ function go(t,viaLink){if(!t)return;
   // Tapping Done on the site brings you back to your tab list.
   if(S.tabsOnReturn){clearTimeout(rt);rt=setTimeout(()=>{if(!S.open)sheet('tabs')},700)}}
 const tgt=()=>S.safari?' target="_blank" rel="noopener"':'';
-const row=t=>`<li class="r"><a class="lk" href="${esc(t.url)}"${tgt()} data-o="${t.id}"><i>${t.kind==='search'?QI:ico(t.url)}</i><b>${esc(t.label)}</b></a><button class="x" data-x="${t.id}" aria-label="Close">×</button></li>`;
+const row=t=>`<li class="r"><a class="lk" href="${esc(via(t.url))}"${tgt()} data-o="${t.id}"><i>${t.kind==='search'?QI:ico(t.url)}</i><b>${esc(t.label)}</b></a><button class="x" data-x="${t.id}" aria-label="Close">×</button></li>`;
 function render(){const l=tabs();
   $('tb').textContent=l.length;$('tw').hidden=!l.length;$('all').textContent=l.length>3?'Show all '+l.length:'';
   $('tp').innerHTML=l.slice(0,3).map(row).join('');
   $('tl').innerHTML=l.length?l.map(row).join(''):'<li class="empty">No tabs. Search or tap a favorite.</li>';
   $('tt').textContent=S.p?'Private tabs':'Tabs';
   $('fv').className='favs'+(S.ed?' ed':'');
-  $('fv').innerHTML=S.fav.map((f,i)=>S.ed?`<button data-f="${i}"><em>${ico(f[1])}</em><span>Remove</span></button>`:`<a href="${esc(f[1])}"${tgt()} data-f="${i}"><em>${ico(f[1])}</em><span>${esc(f[0])}</span></a>`).join('')+'<button class="add" data-f="+"><em>+</em><span>Add</span></button>';
+  $('fv').innerHTML=S.fav.map((f,i)=>S.ed?`<button data-f="${i}"><em>${ico(f[1])}</em><span>Remove</span></button>`:`<a href="${esc(via(f[1]))}"${tgt()} data-f="${i}"><em>${ico(f[1])}</em><span>${esc(f[0])}</span></a>`).join('')+'<button class="add" data-f="+"><em>+</em><span>Add</span></button>';
   $('ed').textContent=S.ed?'Done':'Edit';
   document.body.classList.toggle('p',S.p);$('pv').hidden=!S.p;$('pb').className=S.p?'on':'';
   $('eb').textContent=E[S.e][0];q.placeholder=S.p?'Search privately':'Search or type a URL'}
@@ -199,9 +218,11 @@ $('sc').onclick=close_;document.querySelectorAll('[data-c]').forEach(b=>b.onclic
 $('tb').onclick=$('all').onclick=()=>sheet('tabs');
 $('ca').onclick=()=>{if(S.p)S.pt=[];else S.tabs=[];saveTabs();render()};
 $('nt').onclick=()=>{close_();setTimeout(()=>q.focus(),300)};
-function settings(){$('en').innerHTML=Object.keys(E).map(k=>`<button class="o2" data-e="${k}" aria-checked="${k===S.e}"><span>${E[k][0]}</span><span class="m">${k===S.e?'✓':''}</span></button>`).join('');
+function settings(){$('wps').innerHTML=Object.keys(WP).map(k=>`<button data-w="${k}" aria-label="${k}" class="${S.wp===k?'on':''}" style="background:${WP[k]}"></button>`).join('')+`<button data-w="photo" class="ph ${S.wp==='photo'?'on':''}">Your photo</button>`;$('en').innerHTML=Object.keys(E).map(k=>`<button class="o2" data-e="${k}" aria-checked="${k===S.e}"><span>${E[k][0]}</span><span class="m">${k===S.e?'✓':''}</span></button>`).join('');
   document.querySelectorAll('[data-k]').forEach(b=>{const on=S[b.dataset.k];b.setAttribute('aria-checked',on);b.lastChild.textContent=''})}
-$('set').onclick=e=>{const en=e.target.closest('[data-e]'),k=e.target.closest('[data-k]');
+$('set').onclick=e=>{const w=e.target.closest('[data-w]');
+  if(w){if(w.dataset.w==='photo')$('wpf').click();else{S.wp=w.dataset.w;ls.s('wp',S.wp);applyWp();settings()}return}
+  const en=e.target.closest('[data-e]'),k=e.target.closest('[data-k]');
   if(en){S.e=en.dataset.e;ls.s('engine',S.e)}
   if(k){const key=k.dataset.k;S[key]=!S[key];ls.s(key==='safari'?'newTab':key,S[key])}
   if(en||k){settings();render()}};
@@ -212,7 +233,15 @@ const norm=v=>{v=v.trim();if(!v||/\s/.test(v))return null;try{const u=new URL(/^
 $('au').oninput=()=>$('as').disabled=!norm($('au').value);
 $('af').onsubmit=e=>{e.preventDefault();const u=norm($('au').value);if(!u)return;S.fav.push([$('an').value.trim()||host(u).split('.')[0],u]);ls.s('favs',S.fav.map(f=>({name:f[0],url:f[1]})));close_();render()};
 document.onkeydown=e=>{if(e.key==='Escape'){close_();q.blur()}else if(document.activeElement.tagName!=='INPUT'&&!S.open&&(e.key==='/'||(e.metaKey&&/^[lt]$/i.test(e.key)))){e.preventDefault();q.focus()}};
+if(/[?&]tabs=1/.test(location.search)){history.replaceState(null,'','./');if(S.tabsOnReturn&&tabs().length)setTimeout(()=>sheet('tabs'),50)}
 addEventListener('pageshow',e=>{if(e.persisted&&S.tabsOnReturn&&tabs().length&&!S.open)sheet('tabs')});
+// Your own photo: shrunk to screen size and saved on this device only.
+$('wpf').onchange=()=>{const f=$('wpf').files[0];if(!f)return;const img=new Image(),url=URL.createObjectURL(f);
+  img.onload=()=>{const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);let d=c.toDataURL('image/jpeg',.8);
+    ls.s('wpimg',d);if(ls.g('wpimg','')!==d){d=c.toDataURL('image/jpeg',.55);ls.s('wpimg',d)}
+    if(ls.g('wpimg','')===d){S.wp='photo';ls.s('wp','photo');applyWp();settings()}$('wpf').value=''};img.src=url};
+applyWp();
 render();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 })();
