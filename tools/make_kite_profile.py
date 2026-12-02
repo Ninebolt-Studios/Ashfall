@@ -18,7 +18,7 @@ profile = {
         "FullScreen": True,
         "Icon": icon,
         "IsRemovable": True,
-        "Label": "Kite",
+        "Label": "kite",
         "PayloadDescription": "Adds the Kite search browser to your Home Screen.",
         "PayloadDisplayName": "Kite",
         "PayloadIdentifier": "io.github.ninebolt-studios.kite.webclip",
