@@ -100,6 +100,9 @@ final class BrowserStore: ObservableObject {
         configuration.mediaTypesRequiringUserActionForPlayback = .all
         configuration.defaultWebpagePreferences.preferredContentMode = .recommended
         configuration.upgradeKnownHostsToHTTPS = true
+        // Identify as Safari, so sites like Google allow signing in.
+        let major = UIDevice.current.systemVersion.split(separator: ".").first ?? "18"
+        configuration.applicationNameForUserAgent = "Version/\(major).0 Mobile/15E148 Safari/604.1"
         install(on: configuration.userContentController)
         return configuration
     }

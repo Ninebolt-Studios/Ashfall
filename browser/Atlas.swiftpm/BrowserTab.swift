@@ -281,7 +281,10 @@ extension BrowserTab: WKNavigationDelegate {
             return (.cancel, preferences)
         }
         preferences.preferredContentMode = prefersDesktop ? .desktop : .recommended
-        return (.allow, preferences)
+        // Keep sites inside Atlas: don't hand YouTube (or any site with an app) to its app.
+        // WebKit's "allow without trying app link" policy is allow + 2.
+        let stayInAtlas = WKNavigationActionPolicy(rawValue: WKNavigationActionPolicy.allow.rawValue + 2) ?? .allow
+        return (stayInAtlas, preferences)
     }
 
     func webView(_ webView: WKWebView, didStartProvisionalNavigation navigation: WKNavigation!) {
