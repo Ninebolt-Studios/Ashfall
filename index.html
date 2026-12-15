@@ -16,15 +16,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <style>html,body{margin:0;background:#0f110d}</style>
 <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
-<script src="js/online.js?v=20261130152046"></script>
-<script>(function(){var B='20261130152046',want='';function go(){if(!want||window.__dlBusy)return;if(sessionStorage.getItem('ds-rl')===want)return;sessionStorage.setItem('ds-rl',want);location.replace(location.pathname+'?v='+want+location.hash);}function ck(){try{fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B){want=m[1];go();}}).catch(function(){});}catch(e){}}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck();});window.addEventListener('pageshow',function(e){if(e.persisted)ck();});setInterval(ck,600000);window.__dlUpd=go;})();</script>
+<script src="js/online.js?v=20261215194056"></script>
+<script>(function(){var B='20261215194056',want='';function go(){if(!want||window.__dlBusy)return;if(sessionStorage.getItem('ds-rl')===want)return;sessionStorage.setItem('ds-rl',want);location.replace(location.pathname+'?v='+want+location.hash);}function ck(){try{fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){var m=t.match(/var B='(\d+)'/);if(m&&m[1]!==B){want=m[1];go();}}).catch(function(){});}catch(e){}}ck();document.addEventListener('visibilitychange',function(){if(!document.hidden)ck();});window.addEventListener('pageshow',function(e){if(e.persisted)ck();});setInterval(ck,600000);window.__dlUpd=go;})();</script>
 </head>
 <body>
 <title>Ashfall</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261130152046">
+<link rel="stylesheet" href="css/style.css?v=20261215194056">
 
 <div id="oddsBox" hidden><div class="ob"><div class="obh"><span class="rvname" id="oddsTitle"></span><button class="btn ghost" id="oddsClose" type="button">Close</button></div><div class="pmsg" id="oddsNote"></div><div id="oddsList"></div></div></div>
 <div id="reveal" hidden><div class="rv" id="rvBox"><div class="rvimg" id="rvImg"></div><div class="rvrar" id="rvRar"></div><div class="rvname" id="rvName"></div><div class="pmsg" id="rvMsg"></div><div class="btnrow"><button class="btn go" id="rvEquip" type="button">Equip</button><button class="btn ghost" id="rvClose" type="button">Close</button></div></div></div>
@@ -112,7 +112,7 @@ if(img.complete&&img.naturalWidth)show();else{img.addEventListener('load',show);
     <header class="mhead">
       <div class="logo">
         <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="lga1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2622"/><stop offset="1" stop-color="#0d0c0b"/></linearGradient><linearGradient id="lga2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9e4da"/><stop offset=".5" stop-color="#8d8880"/><stop offset="1" stop-color="#d6d0c4"/></linearGradient><linearGradient id="lga3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf7ef"/><stop offset="1" stop-color="#a9a399"/></linearGradient><linearGradient id="lga4" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff5a1f"/><stop offset="1" stop-color="#ffb03a"/></linearGradient></defs><path d="M50 4 L90 27 L90 73 L50 96 L10 73 L10 27 Z" fill="url(#lga1)" stroke="url(#lga2)" stroke-width="3.5"/><path d="M50 11 L84 31 L84 69 L50 89 L16 69 L16 31 Z" fill="none" stroke="#ff7a2a" stroke-opacity=".55" stroke-width="1"/><path d="M50 21 L75 77 H62 L50 49 L38 77 H25 Z" fill="url(#lga3)"/><path d="M23 66 L80 53 L81.5 59 L24.5 72 Z" fill="url(#lga4)"/><g fill="#c9c2b6"><circle cx="70" cy="30" r="1.2"/><circle cx="30" cy="34" r="1"/><circle cx="64" cy="20" r=".8"/><circle cx="76" cy="42" r=".9"/></g><circle cx="74" cy="35" r="1.1" fill="#ff8a3a"/></svg>
-        <div><h1>ASHFALL</h1><p id="brandSub">Tactical arena</p><p class="nbcred"><img src="studio/ninebolt-icon-round.png" alt="">A Ninebolt Studios game</p></div>
+        <div><h1>ASHFALL</h1><p id="brandSub">Tactical arena</p><p class="nbcred"><img src="studio/ninebolt-icon-round.png" alt="">A Ninebolt Studios game · <a href="https://ninebolt-studios.github.io/Ninebolt-Studios-Website/#donate" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">☕ Support us</a></p></div>
       </div>
       <div class="hright">
         <div class="pchip" id="pchip"><span class="pc-rank" id="pcRank">🥉</span><div class="pc-mid"><b id="pcName">Operator</b><span id="pcSub"></span></div><span class="pc-coins" id="pcCoins">◎ 0</span></div>
@@ -478,7 +478,7 @@ if(img.complete&&img.naturalWidth)show();else{img.addEventListener('load',show);
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="js/game.js?v=20261130152046"></script>
+<script src="js/game.js?v=20261215194056"></script>
 
 <script>/* offline support */ try { if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {})); } catch (e) {}</script>
 </body>
