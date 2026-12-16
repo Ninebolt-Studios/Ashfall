@@ -65,6 +65,16 @@ const SKINS = {
   voidwalker:{ name: 'Voidwalker', vest: 0x05030a, helm: 0x3a0a6a, tint: 0x8a4aff, glow: 0x5a00c0, metal: true, crate: 'legendary', only: 'vault' },
   magma:     { name: 'Magma', vest: 0x2a0c06, helm: 0xff5a1a, tint: 0xff9a6a, glow: 0x8a2000, crate: 'legendary' },
   phantom:   { name: 'Phantom', vest: 0x08080e, helm: 0x2a2440, tint: 0xc0b0ff, glow: 0x5a2aff, metal: true, crate: 'legendary', only: 'vault' },
+  sakura:    { name: 'Sakura', vest: 0x3a2028, helm: 0xffb0c8, tint: 0xffd8e4, crate: 'common' },
+  circuit:   { name: 'Circuit', vest: 0x0c1a14, helm: 0x2aff8a, tint: 0x8affc0, glow: 0x0a6a3a, crate: 'rare' },
+  aurora:    { name: 'Aurora', vest: 0x101a3a, helm: 0x6affd8, tint: 0xb08aff, glow: 0x2a6aa0, metal: true, crate: 'epic' },
+  solar:     { name: 'Solar Flare', vest: 0x3a1a04, helm: 0xffd23f, tint: 0xffa23a, glow: 0xc06a00, metal: true, crate: 'legendary' },
+  // playtime rewards: free once you've played this long (seconds)
+  recruit:   { name: 'Recruit Stripes', vest: 0x3a4a2a, helm: 0xd8c070, tint: 0xc0d0a0, play: 1800 },
+  veteran:   { name: 'Veteran', vest: 0x2a2620, helm: 0x8a6a3a, tint: 0xd0b890, play: 7200 },
+  eliteops:  { name: 'Elite Ops', vest: 0x101418, helm: 0x3a8aff, tint: 0x9ac0ff, glow: 0x1a3a7a, play: 18000 },
+  warlord:   { name: 'Warlord', vest: 0x1a0a06, helm: 0xc0302a, tint: 0xffb070, glow: 0x7a1a08, metal: true, play: 43200 },
+  immortal:  { name: 'Immortal', vest: 0x0a0806, helm: 0xffe9a0, tint: 0xfff4d0, glow: 0xa08a3a, metal: true, play: 90000 },
 };
 const CAMOS = {
   none:   { name: 'Factory', c: [0xffffff, 0xffffff, 0xffffff] },
@@ -201,8 +211,13 @@ const BANNERS = {
   gold:    { n: 'Gold Rush', p: 1500, css: 'linear-gradient(120deg,#8a6418,#f2d070 35%,#c8962a 55%,#fff0a0 75%,#8a6418)' },
   diamond: { n: 'Diamond', p: 2000, css: 'conic-gradient(from 30deg at 30% 50%,#c8ecff,#6aa8d0,#f0faff,#9ac8e8,#c8ecff)' },
   inferno: { n: 'Inferno', p: 2500, css: 'repeating-radial-gradient(circle at 50% 140%,#ff5a1a 0 8px,#2a0602 8px 16px)' },
+  sakura:  { n: 'Sakura', p: 900, css: 'radial-gradient(circle at 20% 30%,#ffd8e4 0 6%,transparent 7%),radial-gradient(circle at 70% 60%,#ffb0c8 0 8%,transparent 9%),linear-gradient(120deg,#5a2a3a,#2a1018)' },
+  circuit: { n: 'Circuit', p: 1100, css: 'linear-gradient(90deg,#0000 48%,#2aff8a 48% 52%,#0000 52%) 0 0/34px 34px,linear-gradient(#0000 48%,#2aff8a55 48% 52%,#0000 52%) 0 0/34px 34px,#06120c' },
+  aurora:  { n: 'Aurora', p: 1800, css: 'linear-gradient(170deg,#06102a 20%,#2a6aa0 45%,#6affd8 60%,#b08aff 75%,#06102a 95%)' },
+  storm:   { n: 'Storm', p: 2200, css: 'linear-gradient(115deg,#0000 46%,#ffe36a 47% 49%,#0000 50%),linear-gradient(160deg,#2a3040,#0a0c12)' },
+  royal:   { n: 'Royal', p: 3500, css: 'repeating-linear-gradient(45deg,#3a1a6a 0 14px,#2a1050 14px 28px),linear-gradient(#f2c84b,#f2c84b)' },
   champion:{ n: 'Champion', p: 3000, css: 'linear-gradient(120deg,#2a1a00,#f2c84b 30%,#2a1a00 31%,#2a1a00 60%,#f2c84b 61%,#2a1a00 90%)' } };
-const EMBLEMS = { star: { n: 'Star', p: 0, e: '⭐' }, skull: { n: 'Skull', p: 150, e: '💀' }, wolf: { n: 'Wolf', p: 250, e: '🐺' }, eagle: { n: 'Eagle', p: 250, e: '🦅' }, snake: { n: 'Viper', p: 300, e: '🐍' },
+const EMBLEMS = { star: { n: 'Star', p: 0, e: '⭐' }, ghost: { n: 'Ghost', p: 450, e: '👻' }, rocket: { n: 'Rocket', p: 500, e: '🚀' }, alien: { n: 'Alien', p: 650, e: '👽' }, gem: { n: 'Gem', p: 900, e: '💎' }, ninja: { n: 'Ninja', p: 1100, e: '🥷' }, robot: { n: 'Robot', p: 1300, e: '🤖' }, skull: { n: 'Skull', p: 150, e: '💀' }, wolf: { n: 'Wolf', p: 250, e: '🐺' }, eagle: { n: 'Eagle', p: 250, e: '🦅' }, snake: { n: 'Viper', p: 300, e: '🐍' },
   bolt: { n: 'Lightning', p: 300, e: '⚡' }, fire: { n: 'Fire', p: 400, e: '🔥' }, target: { n: 'Bullseye', p: 400, e: '🎯' }, shield: { n: 'Shield', p: 500, e: '🛡️' }, scorpion: { n: 'Scorpion', p: 600, e: '🦂' },
   joker: { n: 'Joker', p: 800, e: '🃏' }, nuke: { n: 'Hazard', p: 1000, e: '☢️' }, dragon: { n: 'Dragon', p: 1500, e: '🐉' }, gem: { n: 'Gem', p: 2000, e: '💎' }, crown: { n: 'Crown', p: 3000, e: '👑' } };
 if (!Array.isArray(WALLET.banners)) WALLET.banners = []; if (!Array.isArray(WALLET.emblems)) WALLET.emblems = [];
@@ -288,7 +303,7 @@ function dailyRoll() {
 dailyRoll();
 const bpTier = () => Math.min(BP_TIERS, 1 + Math.floor(BP.xp / BP_XP));
 const everPremium = () => !!BP.premium || BP.owned.some(k => k.startsWith('premium:'));
-function bpOwned(kind, id) { if (kind === 'skin' && SKINS[id] && SKINS[id].pass) { if (BP.owned.includes('skin:' + id)) return true; for (const [t, r] of Object.entries(BP_REWARDS)) if (r[0] === 'skin' && r[1] === id) return bpTier() >= +t; return false; } if (kind === 'skin' && SKINS[id] && SKINS[id].pshop) return WALLET.skins.includes(id); if (kind === 'camo' && CAMOS[id] && CAMOS[id].pshop) return WALLET.camos.includes(id); if (kind === 'skin') return SKINS[id] && SKINS[id].crate ? WALLET.skins.includes(id) : PREMIUM_SKINS.has(id) ? everPremium() : true; if (kind === 'camo' && CAMOS[id] && CAMOS[id].crate) return WALLET.camos.includes(id); if (kind === 'camo' && id === 'none') return true; if (BP.owned.includes(kind + ':' + id)) return true; for (const [t, r] of Object.entries(BP_REWARDS)) if (r[0] === kind && r[1] === id) return bpTier() >= +t; return false; }
+function bpOwned(kind, id) { if (kind === 'skin' && SKINS[id] && SKINS[id].play) return (C.playT || 0) >= SKINS[id].play; if (kind === 'skin' && SKINS[id] && SKINS[id].pass) { if (BP.owned.includes('skin:' + id)) return true; for (const [t, r] of Object.entries(BP_REWARDS)) if (r[0] === 'skin' && r[1] === id) return bpTier() >= +t; return false; } if (kind === 'skin' && SKINS[id] && SKINS[id].pshop) return WALLET.skins.includes(id); if (kind === 'camo' && CAMOS[id] && CAMOS[id].pshop) return WALLET.camos.includes(id); if (kind === 'skin') return SKINS[id] && SKINS[id].crate ? WALLET.skins.includes(id) : PREMIUM_SKINS.has(id) ? everPremium() : true; if (kind === 'camo' && CAMOS[id] && CAMOS[id].crate) return WALLET.camos.includes(id); if (kind === 'camo' && id === 'none') return true; if (BP.owned.includes(kind + ':' + id)) return true; for (const [t, r] of Object.entries(BP_REWARDS)) if (r[0] === kind && r[1] === id) return bpTier() >= +t; return false; }
 function rewardName(r) { return r[0] === 'coins' ? '◎ ' + r[1] + ' coins' : r[0] === 'skin' ? SKINS[r[1]].name + ' skin' : r[0] === 'camo' ? CAMOS[r[1]].name + ' camo' : '“' + r[1] + '” title'; }
 let mySkin = SKINS[store.get('skin', 'std')] ? store.get('skin', 'std') : 'std';
 let myCamo = CAMOS[store.get('camo', 'none')] ? store.get('camo', 'none') : 'none';
@@ -2083,7 +2098,7 @@ function oldDropPickup(pos) {
 }
 function killDrone(e) {
   spark(e.g.position, e.color, 18); sfx.kill(); hitMarker('kill');
-  score += e.points * (1 + Math.floor(wave / 5)); addXP(12); addWeaponKill(); addCoins(10); onMyKill(false); salvageDrop(e.g.position.x, e.g.position.z, hasPerk('salvager'));
+  score += e.points * (1 + Math.floor(wave / 5)); addXP(12); addWeaponKill(); addCoins(4); onMyKill(false); salvageDrop(e.g.position.x, e.g.position.z, hasPerk('salvager'));
   if (Math.random() < 0.25) dropPickup(e.g.position);
   scene.remove(e.g); enemies.splice(enemies.indexOf(e), 1); updHud();
 }
@@ -2179,7 +2194,7 @@ function killZombie(e, head, by) {
   if (e.boss && !(by && COOP.on)) { zPts(1000); banner('BOSS DOWN', '+1,000 points', 3); addCoins(100); }
   else if (e.boss && by && COOP.on) COOP.kl[COOP.kl.length - 1].push(1);
   if (!(by && COOP.on)) { try { sfx.kill(); noise(0.4, 0.15, 300); } catch (er) {} hitMarker('kill');
-  C.zKills = (C.zKills || 0) + 1; zPts(head ? 100 : 60); addXP(12); addWeaponKill(); addCoins(10); onMyKill(!!head); if (hasPerk('salvager')) salvageDrop(e.g.position.x, e.g.position.z); }
+  C.zKills = (C.zKills || 0) + 1; zPts(head ? 100 : 60); addXP(12); addWeaponKill(); addCoins(4); onMyKill(!!head); if (hasPerk('salvager')) salvageDrop(e.g.position.x, e.g.position.z); }
   if (Math.random() < 0.06) zDropPower(e.g.position);
   else if (Math.random() < (P.hp < 60 ? 0.14 : 0.07)) dropPickup(e.g.position);
   scene.remove(e.g); enemies.splice(enemies.indexOf(e), 1);
@@ -2585,7 +2600,7 @@ function showMVP() {
   $('mvpName').style.color = gg ? '#f2c84b' : tm === 'r' ? 'var(--red)' : 'var(--blue)';
   $('mvpStats').textContent = best.k + ' eliminations · ' + best.d + ' deaths · K/D ' + kd(best);
   $('mvpYou').textContent = best.id === myPeer ? 'That\'s you! +100 coin MVP bonus' : 'You: ' + me.k + ' / ' + me.d + ' · K/D ' + kd(me);
-  if (best.id === myPeer) { addCoins(100); C.mvps = (C.mvps || 0) + 1; saveC(); }
+  if (best.id === myPeer) { addCoins(50); C.mvps = (C.mvps || 0) + 1; saveC(); }
   // full-screen MVP moment with the best play
   const c = identOf(best.id), mf = $('mvpFull'), card = $('mvpCard'); card.textContent = ''; card.appendChild(cardEl(c.n, c.bn, c.em, best.id === myPeer ? 'THAT\'S YOU!' : TEAM_NAME[tm] || 'MVP', 'big'));
   const sk = best.id === myPeer ? mySkin : (T.ents.get(best.id) || {}).sk || (BOT_NAMES[best.id] ? botSkin(best.id) : 'std');
@@ -2622,7 +2637,7 @@ function showFeed(list) {
     k.textContent = String(e.k || '?'); v.textContent = String(e.v || '?');
     row.append(k, '  ✕  ', v);
     if (e.ki === myPeer) { popCard(null, String(e.v || ''), 'ELIMINATED', 'victim', 1600); (P.killLog = P.killLog || []).push({ t: performance.now(), w: P.w });
-      const hd = !!(P.lastHead && performance.now() - P.lastHead < 1500); row.classList.add('me'); P.kills++; C.kills++; saveC(); updHud(); addXP(50 + (hd ? 15 : 0)); addWeaponKill(); addCoins(10 + (hd ? 5 : 0)); onMyKill(hd); }
+      const hd = !!(P.lastHead && performance.now() - P.lastHead < 1500); row.classList.add('me'); P.kills++; C.kills++; saveC(); updHud(); addXP(50 + (hd ? 15 : 0)); addWeaponKill(); addCoins(4 + (hd ? 2 : 0)); onMyKill(hd); } // coins tuned down: they came too easily
     hud.feed.prepend(row);
     while (hud.feed.children.length > 4) hud.feed.lastChild.remove();
     setTimeout(() => row.remove(), 6000);
@@ -2886,7 +2901,7 @@ function netTick(dt) {
   if (T.win && !T.prevWin) { try { startFKC(); } catch (e) { FKC = null; showMVP(); } if (ranked) rankResult(T.win === P.team); }
   if (!T.win && T.prevWin) { T.rankDelta = 0; T.rankMsg = ''; }
   if (!T.win && T.prevWin) $('mvp').hidden = true;
-  if (T.win && !T.prevWin) { if (!C.maps || typeof C.maps !== 'object') C.maps = {}; C.maps[curMap] = (C.maps[curMap] || 0) + 1; C.matches++; if (T.win === P.team) { C.wins++; addCoins(50); dailyProgress('wins', 1); if (snowb) xmasProg('swins', 1); } dailyProgress('matches', 1); if (snowb) xmasProg('splay', 1); saveC(); addXP(80 + (T.win === P.team ? 150 : 0));
+  if (T.win && !T.prevWin) { if (!C.maps || typeof C.maps !== 'object') C.maps = {}; C.maps[curMap] = (C.maps[curMap] || 0) + 1; C.matches++; if (T.win === P.team) { C.wins++; addCoins(25); dailyProgress('wins', 1); if (snowb) xmasProg('swins', 1); } dailyProgress('matches', 1); if (snowb) xmasProg('splay', 1); saveC(); addXP(80 + (T.win === P.team ? 150 : 0));
     lbAdd('battles', { k: P.kills, d: P.matchDeaths, r: T.win === P.team ? 'Win' : 'Loss', m: curMap, du: duel ? 1 : 0, t: Date.now() }, (a, b) => b.k - a.k || a.d - b.d || b.t - a.t); }
   if (!T.win && T.prevWin) myVote = null;
   T.prevWin = T.win;
@@ -3141,15 +3156,19 @@ function renderIdent() {
   for (const [k, m] of Object.entries(EMBLEMS)) tile(el, ownsEmblem(k), IDN.em === k, m.n, m.p, '<span class="ccem">' + m.e + '</span>', () => {
     if (!ownsEmblem(k) && !buy(WALLET.emblems, k, m.p, m.n)) return; IDN.em = k; store.set('ident', IDN); renderIdent(); try { setLobby(); } catch (e) {} });
 }
+// ---------- playtime rewards: time spent in matches (saved in your career, so it travels with your account) ----------
+function fmtPlay(sec) { sec = Math.max(0, sec | 0); const h = sec / 3600 | 0, m = (sec % 3600) / 60 | 0; return h ? h + 'h' + (m ? ' ' + m + 'm' : '') : Math.max(1, m) + 'm'; }
+setInterval(() => { if (state !== 'play' || document.hidden) return; const before = C.playT || 0; C.playT = before + 5; if ((C.playT / 5 | 0) % 6 === 0) saveC();
+  for (const d of Object.values(SKINS)) if (d.play && before < d.play && C.playT >= d.play) { saveC(); try { banner('PLAYTIME REWARD', d.name + ' skin unlocked · check Loadout', 3.5); } catch (e) {} } }, 5000);
 function renderSkins() {
   renderPerks(); renderIdent(); try { renderOPM(); } catch (e) {}
-  const sb = $('skinList'), cb = $('camoList'); if (!sb) return; sb.textContent = ''; cb.textContent = '';
+  const sb = $('skinList'), cb = $('camoList'); if (!sb) return; sb.textContent = ''; cb.textContent = ''; const pt = $('playTimeNote'); if (pt) pt.textContent = '⏱ Time played: ' + fmtPlay(C.playT || 0) + ' · Recruit, Veteran, Elite Ops, Warlord and Immortal unlock free the longer you play';
   for (const [k, d] of Object.entries(SKINS)) {
     const locked = !bpOwned('skin', k), pressed = mySkin === k;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'skin'; b.setAttribute('aria-pressed', String(pressed));
     const sw = '<span class="sw">' + [d.helm == null ? 0x4d5a68 : d.helm, d.vest, d.solid != null ? d.solid : (d.tint || 0x5f6b78)].map(c => '<i style="background:' + SW(c) + '"></i>').join('') + '</span>';
     b.innerHTML = (SKINPREV[k] ? '<img class="skinimg" alt="" src="' + SKINPREV[k] + '">' : sw) + '<span></span><small></small>';
-    b.children[1].textContent = d.name; b.children[2].textContent = locked ? (d.pass ? 'Season ' + d.pass + ' pass' : d.pshop ? '★ Prestige shop' : d.crate ? (d.only ? 'Vault crate' : 'Shop crate') : PREMIUM_SKINS.has(k) ? 'Premium pass' : 'Locked') : (pressed ? 'Equipped' : 'Tap to equip');
+    b.children[1].textContent = d.name; b.children[2].textContent = locked ? (d.play ? '⏱ ' + fmtPlay(d.play - (C.playT || 0)) + ' left' : d.pass ? 'Season ' + d.pass + ' pass' : d.pshop ? '★ Prestige shop' : d.crate ? (d.only ? 'Vault crate' : 'Shop crate') : PREMIUM_SKINS.has(k) ? 'Premium pass' : 'Locked') : (pressed ? 'Equipped' : 'Tap to equip');
     if (locked) b.disabled = true; else b.addEventListener('click', () => { mySkin = k; store.set('skin', k); renderSkins(); });
     sb.appendChild(b);
   }
