@@ -3580,7 +3580,9 @@ function renderOnFriends() {
     const dot = document.createElement('i'); dot.className = 'dot' + (on ? ' on' : ''); row.appendChild(dot);
     const nm = document.createElement('b'); nm.textContent = (d.name || 'Friend') + (on ? (d.playing ? ' · playing ' + d.playing : ' · online') : ' · offline'); row.appendChild(nm);
     if (on && d.party) { const j = document.createElement('button'); j.className = 'btn go'; j.type = 'button'; j.textContent = 'Join party'; j.addEventListener('click', () => { $('partyIn').value = d.party; $('partyJoin').click(); showTab('play'); banner('JOINING ' + String(d.name || 'FRIEND').toUpperCase(), 'Party ' + d.party, 2); }); row.appendChild(j); }
-    if (on && d.room) { const w = document.createElement('button'); w.className = 'btn ghost'; w.type = 'button'; w.textContent = '👁 Watch'; w.addEventListener('click', () => startSpectate(d.room, d.name || 'Friend')); row.appendChild(w); }
+    { const rm = on && typeof d.room === 'string' ? d.room.match(/^(ki|fs|si):([A-Z]{4})$/) : null; // a room in another Ninebolt game
+      if (rm) { const g = { ki: ['Knockout Isles', '/Knockout-Isles/'], fs: ['Four Square Smash', '/4-square-smash/'], si: ['Send It', '/Send-It-/'] }[rm[1]], j = document.createElement('button'); j.className = 'btn go'; j.type = 'button'; j.textContent = 'Join in ' + g[0]; j.addEventListener('click', () => { location.href = g[1] + '?join=' + rm[2]; }); row.appendChild(j); } }
+    if (on && d.room && !String(d.room).includes(':')) { const w = document.createElement('button'); w.className = 'btn ghost'; w.type = 'button'; w.textContent = '👁 Watch'; w.addEventListener('click', () => startSpectate(d.room, d.name || 'Friend')); row.appendChild(w); }
     const x = document.createElement('button'); x.className = 'btn ghost'; x.type = 'button'; x.textContent = '✕'; x.title = 'Remove'; x.addEventListener('click', () => { FR.list = FR.list.filter(u => u !== uid); store.set('cfriends', FR.list); renderOnFriends(); }); row.appendChild(x);
     box.appendChild(row);
   }
