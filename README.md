@@ -8,9 +8,9 @@
 
 *A Ninebolt Studios game.*
 
-## ▶️ [PLAY NOW — latest version (v152)](https://ninebolt-studios.github.io/Ashfall/?v=152)
+## ▶️ [PLAY NOW — latest version (v153)](https://ninebolt-studios.github.io/Ashfall/?v=153)
 
-**Latest:** https://ninebolt-studios.github.io/Ashfall/?v=152
+**Latest:** https://ninebolt-studios.github.io/Ashfall/?v=153
 
 🌐 **Ninebolt Studios website:** https://ninebolt-studios.github.io/Ninebolt-Studios-Website/
 
@@ -23,6 +23,7 @@ Open **[Ashfall.mobileconfig](https://ninebolt-studios.github.io/Ashfall/Ashfall
 ### Version history
 | Version | Link | What's new |
 |---|---|---|
+| **v153** | https://ninebolt-studios.github.io/Ashfall/?v=153 | **More cosmetics + playtime rewards.** 4 new crate skins (Sakura, Circuit, Aurora, Solar Flare), 5 new calling-card banners (Sakura, Circuit, Aurora, Storm, Royal) and 6 new emblems (Ghost, Rocket, Alien, Gem, Ninja, Robot). **⏱ Playtime skins** unlock free the longer you play: Recruit Stripes (30 min), Veteran (2 h), Elite Ops (5 h), Warlord (12 h), Immortal (25 h); your time played shows in Loadout and travels with your account. Coins per kill, win and MVP reduced so cosmetics take longer to earn |
 | **v152** | https://ninebolt-studios.github.io/Ashfall/?v=152 | **☕ Support button:** a new link in the menu opens the Donate tab on the Ninebolt website. Donating is optional and never unlocks anything: the game stays 100% free |
 | **v151** | https://ninebolt-studios.github.io/Ashfall/?v=151 | **Fix:** the Career tab showed two Friends boxes (friend code + callsign) with two "No friends added yet" lines. Now it's one Friends box: signed in you add friends by code, signed out by callsign, with one shared count. **Season 4 prep (starts Fri Dec 4):** Premium code `FROST26` (works from Dec 4), **IC-4 Permafrost** premium marksman rifle at tier 75, and pass skins **Snow Stalker** (tier 35) and **Glacier** (tier 65). Season 3 (`NEON26`) stays live until then |
 | **v150** | https://ninebolt-studios.github.io/Ashfall/?v=150 | **Daily reward polish:** the daily card now shows your 7-day streak (D1 to D7) like the other Ninebolt games, day 7 now pays ◎ 400, and achievements pop in one at a time with an **Achievement unlocked** slide-in instead of a text banner. The Ninebolt website now has a **profile + leaderboards** section that shows your Ashfall stats next to the other games |
