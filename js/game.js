@@ -47,6 +47,12 @@ const SKINS = {
   pcrimson: { name: 'Prestige Crimson', vest: 0x1a0606, helm: 0xc02020, solid: 0x4a0a0a, metal: true, glow: 0x6a0808, pshop: 3 },
   neonrunner: { name: 'Neon Runner', vest: 0x101820, helm: 0x2ee6c8, solid: 0x0e1418, glow: 0x0a4a40, pass: 3 },
   snowstalker: { name: 'Snow Stalker', vest: 0xdfe8f0, helm: 0xf4f8ff, solid: 0xc8d4e0, glow: 0x4a7aa0, pass: 4 },
+  duskblade: { name: 'Duskblade', vest: 0x14102a, helm: 0x8a5aff, solid: 0x1a1430, glow: 0x3a1a8a, pass: 5 },
+  nebula: { name: 'Nebula', vest: 0x0a0618, helm: 0xc0a0ff, solid: 0x16102a, glow: 0x6a2aff, metal: true, pass: 5 },
+  elfops: { name: 'Elf Ops', vest: 0x1a5a2a, helm: 0xd02a2a, solid: 0x1a4a24, glow: 0x0a3a14, pass: 6 },
+  krampus: { name: 'Krampus', vest: 0x1a0a06, helm: 0x3a1a10, solid: 0x2a0e08, glow: 0x8a1a08, metal: true, pass: 6 },
+  confetti: { name: 'Confetti', vest: 0x1a1a24, helm: 0xffd24a, solid: 0x22222e, glow: 0xff3ad0, pass: 7 },
+  midnightgala: { name: 'Midnight Gala', vest: 0x0a0a0e, helm: 0xffe9a0, solid: 0x141418, glow: 0xa08a3a, metal: true, pass: 7 },
   glacier: { name: 'Glacier', vest: 0x1a3550, helm: 0x9ad8ff, solid: 0x16283a, glow: 0x2a6a9a, metal: true, pass: 4 },
   gridghost: { name: 'Grid Ghost', vest: 0x0a0a12, helm: 0xff3ad0, solid: 0x14101c, glow: 0x4a0a3a, metal: true, pass: 3 },
   obsidian: { name: 'Obsidian', vest: 0x0d0e12, helm: 0x20222b, solid: 0x15161d },
@@ -123,10 +129,10 @@ const BP_S1 = { 2: ['title', 'Recruit'], 3: ['camo', 'sand'], 5: ['title', 'Mark
   42: ['camo', 'gold'], 45: ['title', 'Iron Phantom'], 48: ['title', 'Dust Legend'], 50: ['title', 'Season 1 Champion'] };
 // Premium pass: unlocked with a code you hand out. Change this string to whatever code you sell.
 // A new Premium code every season. Change these strings to whatever codes you sell.
-const PREMIUM_CODES = { 1: 'DUSTVIP', 2: 'SCYTHE26', 3: 'NEON26', 4: 'FROST26' };
+const PREMIUM_CODES = { 1: 'DUSTVIP', 2: 'SCYTHE26', 3: 'NEON26', 4: 'FROST26', 5: 'VIOLET26', 6: 'JINGLE26', 7: 'NEWYEAR27' };
 const premiumCode = n => PREMIUM_CODES[n] || ('DUSTVIP' + n);
 const PREMIUM_SKINS = new Set(['gold', 'obsidian', 'prism']);
-const WEAPONS_PREMIUM = { vx: 1, sc7: 2, nx3: 3, ic4: 4 }; // premium weapon -> the season whose Premium pass awards it at the final tier
+const WEAPONS_PREMIUM = { vx: 1, sc7: 2, nx3: 3, ic4: 4, ns5: 5, kr6: 6, fw7: 7 }; // premium weapon -> the season whose Premium pass awards it at the final tier
 // ---- weekly seasons: Season 1 runs until 20 Nov 2026; Season 2 starts then, and a new one every 7 days (UTC midnight) ----
 // To add a season: add an entry below. Seasons without an entry reuse an older theme.
 const SEASON2_START = Date.UTC(2026, 10, 16, 6), SEASON_START = Date.UTC(2026, 10, 27, 6), WEEK_MS = 7 * 864e5; // seasons flip at midnight Central time (Omaha) // Season 2: 16-26 Nov; Season 3 starts 27 Nov, then a new season every 7 days
@@ -162,6 +168,9 @@ function seasonRewards(n) {
     70: ['title', th.name + ' Ace'], 75: ['title', 'Season ' + n + ' Champion'] };
   if (n === 3) { r[35] = ['skin', 'neonrunner']; r[65] = ['skin', 'gridghost']; }
   if (n === 4) { r[35] = ['skin', 'snowstalker']; r[65] = ['skin', 'glacier']; }
+  if (n === 5) { r[35] = ['skin', 'duskblade']; r[65] = ['skin', 'nebula']; }
+  if (n === 6) { r[35] = ['skin', 'elfops']; r[65] = ['skin', 'krampus']; }
+  if (n === 7) { r[35] = ['skin', 'confetti']; r[65] = ['skin', 'midnightgala']; }
   for (let t = 4; t < 75; t += 5) if (!r[t]) r[t] = ['coins', t >= 50 ? 200 : 100];
   return r;
 }
@@ -341,12 +350,15 @@ const WEAPONS = {
   pdw: { name: 'Vektor PDW', cls: 'Machine pistol', mag: 40, rate: 0.055, dmg: 14, head: 1.6, r0: 10, r1: 28, fall: 0.45, spread: 0.014, move: 0.01, recoil: 0.006, reload: 1.5, zoom: 1.25, mob: 1.14, snd: 'smg', stats: [0.3, 1.0, 0.28, 0.95] },
   nx3: { name: 'NX-3 Voltline', cls: 'Premium battle rifle', mag: 24, rate: 0.14, dmg: 40, head: 2, r0: 38, r1: 82, fall: 0.74, spread: 0.0055, move: 0.02, recoil: 0.018, reload: 2.1, zoom: 1.8, mob: 0.97, snd: 'ar', stats: [0.8, 0.5, 0.86, 0.56], premium: 3 },
   sc7: { name: 'SC-7 Scythe', cls: 'Premium SMG', mag: 42, rate: 0.058, dmg: 20, head: 1.9, r0: 16, r1: 42, fall: 0.55, spread: 0.009, move: 0.009, recoil: 0.0065, reload: 1.6, zoom: 1.35, mob: 1.12, snd: 'smg', stats: [0.48, 0.96, 0.5, 0.94], premium: 2 },
+  ns5: { name: 'NS-5 Nightshade', cls: 'Premium shotgun', mag: 8, rate: 0.62, dmg: 16, pellets: 9, head: 1.55, r0: 8, r1: 26, fall: 0.18, spread: 0.05, move: 0.01, recoil: 0.036, reload: 2.5, zoom: 1.2, mob: 1.03, snd: 'sg', stats: [0.92, 0.26, 0.18, 0.66], premium: 5 },
+  kr6: { name: 'KR-6 Krampus', cls: 'Premium light machine gun', mag: 90, rate: 0.066, dmg: 27, head: 1.9, r0: 35, r1: 74, fall: 0.7, spread: 0.0075, move: 0.024, recoil: 0.0072, reload: 3.1, zoom: 1.45, mob: 0.94, snd: 'ar', stats: [0.62, 0.88, 0.8, 0.46], premium: 6 },
+  fw7: { name: 'FW-7 Firecracker', cls: 'Premium hand cannon', mag: 7, rate: 0.42, dmg: 74, head: 2.25, r0: 24, r1: 55, fall: 0.62, spread: 0.0038, move: 0.018, recoil: 0.055, reload: 2.2, zoom: 1.35, mob: 1.07, snd: 'snp', stats: [0.98, 0.22, 0.66, 0.72], premium: 7 },
   ic4: { name: 'IC-4 Permafrost', cls: 'Premium marksman rifle', mag: 14, rate: 0.24, dmg: 56, head: 2.1, r0: 44, r1: 92, fall: 0.8, spread: 0.0022, move: 0.026, recoil: 0.024, reload: 2.2, zoom: 2.6, mob: 0.97, snd: 'dmr', stats: [0.82, 0.38, 0.92, 0.5], premium: 4 },
   vx:  { name: 'VX-9 Tempest', cls: 'Premium rifle', mag: 36, rate: 0.085, dmg: 27, head: 2.1, r0: 36, r1: 75, fall: 0.7, spread: 0.006, move: 0.016, recoil: 0.0085, reload: 1.9, zoom: 1.6, mob: 1.03, snd: 'ar', stats: [0.72, 0.74, 0.84, 0.8], premium: 1 },
   rev: { name: 'D50 Hand Cannon', cls: 'Revolver', mag: 6, rate: 0.5, dmg: 72, head: 2.2, r0: 22, r1: 52, fall: 0.6, spread: 0.004, move: 0.02, recoil: 0.06, reload: 2.5, zoom: 1.3, mob: 1.05, snd: 'snp', stats: [0.96, 0.18, 0.62, 0.68] },
 };
 // optic per weapon: holo/reddot keep the gun up with a centred reticle; scope/sniper magnify and hide the gun
-Object.assign(WEAPONS.ar,{optic:'holo',zoom:1.6}); Object.assign(WEAPONS.vx,{optic:'holo'}); Object.assign(WEAPONS.sc7,{optic:'holo'}); Object.assign(WEAPONS.nx3,{optic:'holo'}); Object.assign(WEAPONS.ic4,{optic:'scope',zoom:2.6}); Object.assign(WEAPONS.smg,{optic:'holo'}); Object.assign(WEAPONS.sg,{optic:'irons'}); Object.assign(WEAPONS.lmg,{optic:'reddot'}); Object.assign(WEAPONS.dmr,{optic:'scope',zoom:3}); Object.assign(WEAPONS.snp,{optic:'sniper',zoom:4.5}); Object.assign(WEAPONS.pst,{optic:'reddot'}); Object.assign(WEAPONS.br,{optic:'holo'}); Object.assign(WEAPONS.pdw,{optic:'reddot'}); Object.assign(WEAPONS.rev,{optic:'irons'});
+Object.assign(WEAPONS.ar,{optic:'holo',zoom:1.6}); Object.assign(WEAPONS.vx,{optic:'holo'}); Object.assign(WEAPONS.sc7,{optic:'holo'}); Object.assign(WEAPONS.nx3,{optic:'holo'}); Object.assign(WEAPONS.ic4,{optic:'scope',zoom:2.6}); Object.assign(WEAPONS.ns5,{optic:'irons'}); Object.assign(WEAPONS.kr6,{optic:'reddot'}); Object.assign(WEAPONS.fw7,{optic:'irons'}); Object.assign(WEAPONS.smg,{optic:'holo'}); Object.assign(WEAPONS.sg,{optic:'irons'}); Object.assign(WEAPONS.lmg,{optic:'reddot'}); Object.assign(WEAPONS.dmr,{optic:'scope',zoom:3}); Object.assign(WEAPONS.snp,{optic:'sniper',zoom:4.5}); Object.assign(WEAPONS.pst,{optic:'reddot'}); Object.assign(WEAPONS.br,{optic:'holo'}); Object.assign(WEAPONS.pdw,{optic:'reddot'}); Object.assign(WEAPONS.rev,{optic:'irons'});
 let loadout = store.get('loadout', 'ar');
 if (!WEAPONS[loadout]) loadout = 'ar';
 // the VX-9 Tempest is the reward for reaching the last tier with the Premium pass
@@ -1083,11 +1095,13 @@ function stepCamoAnim(dt) {
 }
 const HOLO_GLASS = new THREE.MeshBasicMaterial({ color: 0x9ad8ff, transparent: true, opacity: 0.16, depthWrite: false });
 const SCM = { copper: new THREE.MeshStandardMaterial({ color: 0xb8673a, roughness: 0.3, metalness: 0.9 }), glow: new THREE.MeshBasicMaterial({ color: 0xff8a2a, toneMapped: false }) };
+const PRM = { violet: new THREE.MeshBasicMaterial({ color: 0x9a6aff, toneMapped: false }), dark: new THREE.MeshStandardMaterial({ color: 0x14102a, roughness: 0.3, metalness: 0.8 }), red: new THREE.MeshStandardMaterial({ color: 0xd02a2a, roughness: 0.4 }), white: new THREE.MeshStandardMaterial({ color: 0xf4f4f4, roughness: 0.4 }), green: new THREE.MeshBasicMaterial({ color: 0x3aff6a, toneMapped: false }), gold: new THREE.MeshStandardMaterial({ color: 0xffc93c, roughness: 0.25, metalness: 0.9 }), spark: new THREE.MeshBasicMaterial({ color: 0xffe36a, toneMapped: false }) };
 const ICM = { ice: new THREE.MeshBasicMaterial({ color: 0x9ad8ff, toneMapped: false }), frost: new THREE.MeshStandardMaterial({ color: 0xeaf6ff, roughness: 0.25, metalness: 0.4 }), deep: new THREE.MeshStandardMaterial({ color: 0x1a3550, roughness: 0.35, metalness: 0.7 }) };
 const NXM = { cyan: new THREE.MeshBasicMaterial({ color: 0x2ee6c8, toneMapped: false }), mag: new THREE.MeshBasicMaterial({ color: 0xff3ad0, toneMapped: false }), dark: new THREE.MeshStandardMaterial({ color: 0x14141c, roughness: 0.3, metalness: 0.8 }) };
 const VXM = { gold: new THREE.MeshStandardMaterial({ color: 0xd8aa48, roughness: 0.28, metalness: 0.95 }), glow: new THREE.MeshBasicMaterial({ color: 0x46e6ff, toneMapped: false }) };
 const TILE = new Map([[GM.metal, 0.25], [GM.poly, 0.12], [GM.fde, 0.12], [GM.barrel, 0.1]]);
 function buildGunParts(key, grp) {
+  const prem = key; key = { ns5: 'sg', kr6: 'lmg', fw7: 'rev' }[key] || key;
   const B = (w, h, d, x, y, z, m, rx = 0) => { const t = TILE.get(m) || 0.2; const p = new THREE.Mesh(boxGeo(w, h, d, t, t), m); p.position.set(x, y, z); p.rotation.x = rx; grp.add(p); return p; };
   const Cy = (r, l, x, y, z, m, r2 = r) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r2, l, 14), m); c.rotation.x = Math.PI / 2; c.position.set(x, y, z); grp.add(c); return c; };
   const dot = (y, z) => { const d = new THREE.Mesh(new THREE.SphereGeometry(0.006, 8, 6), GM.dot); d.position.set(0, y, z); grp.add(d); };
@@ -1246,6 +1260,10 @@ function buildGunParts(key, grp) {
   } else {
     C(rifle({ my: 0.02, opticY: 0.14, muzzleZ: -0.85, rear0: 0.15, recvF: -0.26, hgEnd: -0.6, magZ: -0.06, mag: 'curved', magLen: 0.19, stock: 'fixed', stockEnd: 0.5, hg: 'rail', br: 0.018, muzzle: 'brake', optic: 'holo', opticZ: 0.04 }));
   }
+  // seasons 5-7 premium accents on their base guns
+  if (prem === 'ns5') { const v = PRM.violet; [-1, 1].forEach(sd => B(0.004, 0.012, 0.4, sd * 0.034, W.my - 0.02, -0.4, v)); Cy(0.026, 0.012, 0, W.my, W.muzzleZ + 0.02, v); B(0.074, 0.01, 0.26, 0, W.my + 0.05, -0.1, PRM.dark); }
+  else if (prem === 'kr6') { for (let k = 0; k < 7; k++) Cy(0.026, 0.035, 0, W.my, -0.42 - k * 0.075, k % 2 ? PRM.white : PRM.red); [-1, 1].forEach(sd => B(0.004, 0.014, 0.34, sd * 0.04, W.my - 0.012, -0.2, PRM.green)); B(0.07, 0.012, 0.3, 0, W.my + 0.06, -0.1, PRM.gold); }
+  else if (prem === 'fw7') { Cy(0.022, 0.3, 0, W.my + 0.02, -0.23, PRM.gold); [-1, 1].forEach(sd => B(0.004, 0.012, 0.22, sd * 0.024, W.my + 0.04, -0.22, PRM.spark)); Cy(0.028, 0.012, 0, W.my + 0.02, W.muzzleZ + 0.01, PRM.spark); }
   return W;
 }
 const gun = new THREE.Group();
