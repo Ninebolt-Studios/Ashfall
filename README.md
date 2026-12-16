@@ -23,6 +23,7 @@ Open **[Ashfall.mobileconfig](https://ninebolt-studios.github.io/Ashfall/Ashfall
 ### Version history
 | Version | Link | What's new |
 |---|---|---|
+| **v154** | https://ninebolt-studios.github.io/Ashfall/?v=154 | **Seasons 5–7 are ready.** Season 5 Midnight (live now): Premium code `VIOLET26`, **NS-5 Nightshade** premium shotgun with violet glow strips at tier 75, pass skins **Duskblade** (tier 35) and **Nebula** (tier 65). Season 6 Christmas (from Fri Dec 18): `JINGLE26`, **KR-6 Krampus** candy-cane LMG, pass skins **Elf Ops** and **Krampus**. Season 7 New Year (from Dec 25): `NEWYEAR27`, **FW-7 Firecracker** gold hand cannon, pass skins **Confetti** and **Midnight Gala** 🎄🎆 |
 | **v153** | https://ninebolt-studios.github.io/Ashfall/?v=153 | **More cosmetics + playtime rewards.** 4 new crate skins (Sakura, Circuit, Aurora, Solar Flare), 5 new calling-card banners (Sakura, Circuit, Aurora, Storm, Royal) and 6 new emblems (Ghost, Rocket, Alien, Gem, Ninja, Robot). **⏱ Playtime skins** unlock free the longer you play: Recruit Stripes (30 min), Veteran (2 h), Elite Ops (5 h), Warlord (12 h), Immortal (25 h); your time played shows in Loadout and travels with your account. Coins per kill, win and MVP reduced so cosmetics take longer to earn |
 | **v152** | https://ninebolt-studios.github.io/Ashfall/?v=152 | **☕ Support button:** a new link in the menu opens the Donate tab on the Ninebolt website. Donating is optional and never unlocks anything: the game stays 100% free |
 | **v151** | https://ninebolt-studios.github.io/Ashfall/?v=151 | **Fix:** the Career tab showed two Friends boxes (friend code + callsign) with two "No friends added yet" lines. Now it's one Friends box: signed in you add friends by code, signed out by callsign, with one shared count. **Season 4 prep (starts Fri Dec 4):** Premium code `FROST26` (works from Dec 4), **IC-4 Permafrost** premium marksman rifle at tier 75, and pass skins **Snow Stalker** (tier 35) and **Glacier** (tier 65). Season 3 (`NEON26`) stays live until then |
@@ -257,7 +258,7 @@ Crates hold shop-only operator skins (Sand Viper, Copperhead, Midnight, Royal Gu
 - **Daily item:** one crate item is for sale directly each day (Common 400, Rare 800, Epic 1,300, Legendary 2,000 coins). Everyone sees the same item. Your coins and crate items are saved on your device and in your backup code.
 
 ## Seasons
-> **Current Premium code (Season 3): `NEON26`** · **Season 4 (from Dec 4): `FROST26`**. Enter it on the **Pass** tab.
+> **Current Premium code (Season 5): `VIOLET26`** · **Season 6 Christmas (from Dec 18): `JINGLE26`** · **Season 7 New Year (from Dec 25): `NEWYEAR27`**. Enter it on the **Pass** tab.
 
 **Season 2** runs Nov 16–26. From **Season 3 (Nov 27)** a **new season starts every week** (Fridays at midnight Central time, Omaha). Each season has its own **color scheme**, **map decorations**, and a new season camo at tier 60. Everything you unlocked in earlier seasons stays yours.
 
@@ -265,11 +266,11 @@ Crates hold shop-only operator skins (Sand Viper, Copperhead, Midnight, Royal Gu
 |---|---|---|---|---|
 | 1 | until Nov 15 | Dust Storm (50 tiers) | `DUSTVIP` | VX-9 Tempest rifle |
 | 2 | Nov 16–26 | Harvest: pumpkins and hay bales | `SCYTHE26` | SC-7 Scythe SMG |
-| 3 | **Nov 27–Dec 3 (live now)** | Neon Grid: glowing neon posts · pass skins Neon Runner (tier 35) and Grid Ghost (tier 65) | **`NEON26`** | NX-3 Voltline battle rifle |
-| 4 | Dec 4–10 | Frostbite: ice crystals and snowfall · pass skins Snow Stalker (tier 35) and Glacier (tier 65) | `FROST26` (works from Dec 4) | IC-4 Permafrost marksman rifle |
-| 5 | Dec 11–17 | Midnight: floating violet orbs | added the day before | added the day before |
-| 6 | Dec 18–24 | **Christmas:** snow on every map, decorated trees with presents, snowmen, candy canes | added the day before | added the day before |
-| 7 | Dec 25–31 | **Christmas & New Year:** Christmas decorations with gold | added the day before | added the day before |
+| 3 | Nov 27–Dec 3 | Neon Grid: glowing neon posts · pass skins Neon Runner (tier 35) and Grid Ghost (tier 65) | **`NEON26`** | NX-3 Voltline battle rifle |
+| 4 | Dec 4–10 | Frostbite: ice crystals and snowfall · pass skins Snow Stalker (tier 35) and Glacier (tier 65) | `FROST26` | IC-4 Permafrost marksman rifle |
+| 5 | **Dec 11–17 (live now)** | Midnight: floating violet orbs · pass skins Duskblade (tier 35) and Nebula (tier 65) | **`VIOLET26`** | NS-5 Nightshade shotgun |
+| 6 | Dec 18–24 | **Christmas:** snow on every map, decorated trees with presents, snowmen, candy canes · pass skins Elf Ops (tier 35) and Krampus (tier 65) | `JINGLE26` (works from Dec 18) | KR-6 Krampus light machine gun |
+| 7 | Dec 25–31 | **Christmas & New Year:** Christmas decorations with gold · pass skins Confetti (tier 35) and Midnight Gala (tier 65) | `NEWYEAR27` (works from Dec 25) | FW-7 Firecracker hand cannon |
 
 ## Blackjack
 The **Shop** tab has a blackjack table that uses **game coins only** (never real money). Bet 10–250 coins, then **Hit**, **Stand** or **Double**. Blackjack pays 3:2, the dealer stands on 17, and a tie (push) gives your bet back.
@@ -278,7 +279,7 @@ The **Shop** tab has a blackjack table that uses **game coins only** (never real
 Each season has a free battle pass with Season 1 had 50 tiers of **1,000 XP**, and every season from Season 2 has **75 tiers of 599 XP**, with coins every 5 tiers. Earn XP by getting eliminations, finishing and winning matches, and surviving Holdout waves. Ranking up unlocks **weapon camos** and **titles**. All **operator skins are free** to equip from the start on the **Loadout** tab; titles are equipped there too. Progress is saved on your device and travels with your backup code.
 
 ### Premium pass
-An optional **Premium Pass** unlocks 3 exclusive operator skins (Gold Rush, Obsidian, Prism), the **VIP** title, and **+25% XP**. **Each season has its own Premium code and its own premium weapon**, earned by reaching the season's final tier with Premium: the **VX-9 Tempest** rifle in Season 1 and the **SC-7 Scythe** SMG in Season 2. Skins, the VIP title and weapons you earn stay yours after the season ends. Enter the code on the **Pass** tab. (The codes are set by the game's creator in `PREMIUM_CODES` in index.html.)
+An optional **Premium Pass** unlocks 3 exclusive operator skins (Gold Rush, Obsidian, Prism), the **VIP** title, and **+25% XP**. **Each season has its own Premium code and its own premium weapon**, earned by reaching the season's final tier with Premium: the **VX-9 Tempest** rifle in Season 1 the **SC-7 Scythe** SMG in Season 2, the **NX-3 Voltline** in Season 3, the **IC-4 Permafrost** in Season 4, the **NS-5 Nightshade** shotgun in Season 5, the **KR-6 Krampus** LMG in Season 6 and the **FW-7 Firecracker** hand cannon in Season 7. Skins, the VIP title and weapons you earn stay yours after the season ends. Enter the code on the **Pass** tab. (The codes are set by the game's creator in `PREMIUM_CODES` in js/game.js.)
 
 ## Loadouts
 | Weapon | Type | Best for |
