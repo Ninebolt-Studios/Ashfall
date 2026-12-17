@@ -8,7 +8,7 @@
 
 *A Ninebolt Studios game.*
 
-## ▶️ [PLAY NOW — latest version (v153)](https://ninebolt-studios.github.io/Ashfall/?v=153)
+## ▶️ [PLAY NOW — latest version (v157)](https://ninebolt-studios.github.io/Ashfall/?v=157)
 
 **Latest:** https://ninebolt-studios.github.io/Ashfall/?v=153
 
@@ -23,6 +23,7 @@ Open **[Ashfall.mobileconfig](https://ninebolt-studios.github.io/Ashfall/Ashfall
 ### Version history
 | Version | Link | What's new |
 |---|---|---|
+| **v157** | https://ninebolt-studios.github.io/Ashfall/?v=157 | **🎆 New Year event (Dec 31 – Jan 2):** fireworks over every map, a live countdown to 2027 at the top of the screen with a fireworks finale at midnight, and everyone gets the free **Happy 2027** skin (black and gold) that stays yours forever |
 | **v156** | https://ninebolt-studios.github.io/Ashfall/?v=156 | Friends hosting a **Boltrush** online race now show a **Join in Boltrush** button |
 | **v155** | https://ninebolt-studios.github.io/Ashfall/?v=155 | **Friends work across every Ninebolt game:** your friend code is the same in Boltrush, Knockout Isles, Four Square Smash and Send It, friends you add show up everywhere, and if a friend is hosting a room in another game you get a **Join in …** button that takes you straight in |
 | **v154** | https://ninebolt-studios.github.io/Ashfall/?v=154 | **Seasons 5–7 are ready.** Season 5 Midnight (live now): Premium code `VIOLET26`, **NS-5 Nightshade** premium shotgun with violet glow strips at tier 75, pass skins **Duskblade** (tier 35) and **Nebula** (tier 65). Season 6 Christmas (from Fri Dec 18): `JINGLE26`, **KR-6 Krampus** candy-cane LMG, pass skins **Elf Ops** and **Krampus**. Season 7 New Year (from Dec 25): `NEWYEAR27`, **FW-7 Firecracker** gold hand cannon, pass skins **Confetti** and **Midnight Gala** 🎄🎆 |

@@ -53,6 +53,7 @@ const SKINS = {
   krampus: { name: 'Krampus', vest: 0x1a0a06, helm: 0x3a1a10, solid: 0x2a0e08, glow: 0x8a1a08, metal: true, pass: 6 },
   confetti: { name: 'Confetti', vest: 0x1a1a24, helm: 0xffd24a, solid: 0x22222e, glow: 0xff3ad0, pass: 7 },
   midnightgala: { name: 'Midnight Gala', vest: 0x0a0a0e, helm: 0xffe9a0, solid: 0x141418, glow: 0xa08a3a, metal: true, pass: 7 },
+  ny27: { name: 'Happy 2027', vest: 0x101018, helm: 0xffc93c, solid: 0x18181f, glow: 0xffb020, metal: true, ny: true },
   glacier: { name: 'Glacier', vest: 0x1a3550, helm: 0x9ad8ff, solid: 0x16283a, glow: 0x2a6a9a, metal: true, pass: 4 },
   gridghost: { name: 'Grid Ghost', vest: 0x0a0a12, helm: 0xff3ad0, solid: 0x14101c, glow: 0x4a0a3a, metal: true, pass: 3 },
   obsidian: { name: 'Obsidian', vest: 0x0d0e12, helm: 0x20222b, solid: 0x15161d },
@@ -312,7 +313,7 @@ function dailyRoll() {
 dailyRoll();
 const bpTier = () => Math.min(BP_TIERS, 1 + Math.floor(BP.xp / BP_XP));
 const everPremium = () => !!BP.premium || BP.owned.some(k => k.startsWith('premium:'));
-function bpOwned(kind, id) { if (kind === 'skin' && SKINS[id] && SKINS[id].play) return (C.playT || 0) >= SKINS[id].play; if (kind === 'skin' && SKINS[id] && SKINS[id].pass) { if (BP.owned.includes('skin:' + id)) return true; for (const [t, r] of Object.entries(BP_REWARDS)) if (r[0] === 'skin' && r[1] === id) return bpTier() >= +t; return false; } if (kind === 'skin' && SKINS[id] && SKINS[id].pshop) return WALLET.skins.includes(id); if (kind === 'camo' && CAMOS[id] && CAMOS[id].pshop) return WALLET.camos.includes(id); if (kind === 'skin') return SKINS[id] && SKINS[id].crate ? WALLET.skins.includes(id) : PREMIUM_SKINS.has(id) ? everPremium() : true; if (kind === 'camo' && CAMOS[id] && CAMOS[id].crate) return WALLET.camos.includes(id); if (kind === 'camo' && id === 'none') return true; if (BP.owned.includes(kind + ':' + id)) return true; for (const [t, r] of Object.entries(BP_REWARDS)) if (r[0] === kind && r[1] === id) return bpTier() >= +t; return false; }
+function bpOwned(kind, id) { if (kind === 'skin' && SKINS[id] && SKINS[id].ny) return !!C.ny27; if (kind === 'skin' && SKINS[id] && SKINS[id].play) return (C.playT || 0) >= SKINS[id].play; if (kind === 'skin' && SKINS[id] && SKINS[id].pass) { if (BP.owned.includes('skin:' + id)) return true; for (const [t, r] of Object.entries(BP_REWARDS)) if (r[0] === 'skin' && r[1] === id) return bpTier() >= +t; return false; } if (kind === 'skin' && SKINS[id] && SKINS[id].pshop) return WALLET.skins.includes(id); if (kind === 'camo' && CAMOS[id] && CAMOS[id].pshop) return WALLET.camos.includes(id); if (kind === 'skin') return SKINS[id] && SKINS[id].crate ? WALLET.skins.includes(id) : PREMIUM_SKINS.has(id) ? everPremium() : true; if (kind === 'camo' && CAMOS[id] && CAMOS[id].crate) return WALLET.camos.includes(id); if (kind === 'camo' && id === 'none') return true; if (BP.owned.includes(kind + ':' + id)) return true; for (const [t, r] of Object.entries(BP_REWARDS)) if (r[0] === kind && r[1] === id) return bpTier() >= +t; return false; }
 function rewardName(r) { return r[0] === 'coins' ? '◎ ' + r[1] + ' coins' : r[0] === 'skin' ? SKINS[r[1]].name + ' skin' : r[0] === 'camo' ? CAMOS[r[1]].name + ' camo' : '“' + r[1] + '” title'; }
 let mySkin = SKINS[store.get('skin', 'std')] ? store.get('skin', 'std') : 'std';
 let myCamo = CAMOS[store.get('camo', 'none')] ? store.get('camo', 'none') : 'none';
@@ -393,6 +394,48 @@ scene.background = new THREE.Color(0xc9d6df);
 scene.fog = new THREE.Fog(0xd3cbb6, 50, 175);
 const camera = new THREE.PerspectiveCamera(72, 1, 0.05, 900);
 camera.rotation.order = 'YXZ';
+// 🎆 New Year event: Dec 31 – Jan 2 (Central). ?ny=1 / ?ny=0 to force.
+const NY = (() => { try { const q = new URLSearchParams(location.search).get('ny'); if (q) return q === '1'; } catch (e) {} const d = new Date(Date.now() - 6 * 3600e3), m = d.getUTCMonth(), day = d.getUTCDate(); return (m === 11 && day === 31) || (m === 0 && day <= 2); })();
+const FW = (() => {
+  const MAX = 1800, rp = new Float32Array(MAX * 3), pos = new Float32Array(MAX * 3), col = new Float32Array(MAX * 3), vel = new Float32Array(MAX * 3), base = new Float32Array(MAX * 3), life = new Float32Array(MAX), life0 = new Float32Array(MAX);
+  for (let i = 0; i < MAX; i++) pos[i * 3 + 1] = -1e5;
+  const PAL = [[1, 0.12, 0.22], [1, 0.72, 0.05], [0.15, 0.65, 1], [0.2, 1, 0.3], [0.75, 0.25, 1], [1, 0.4, 0.05], [1, 0.2, 0.75]];
+  let pts = null, geo = null, head = 0, next = 0.6, R = 60, H = 40, S = 1, rockets = [], el = null, elT = 0, ctx = null;
+  const take = () => { const i = head; head = (head + 1) % MAX; return i; };
+  function spawn(x, y, z, vx, vy, vz, c, l) { const i = take(), j = i * 3; rp[j] = x; rp[j + 1] = y; rp[j + 2] = z; vel[j] = vx; vel[j + 1] = vy; vel[j + 2] = vz; base[j] = c[0]; base[j + 1] = c[1]; base[j + 2] = c[2]; life[i] = life0[i] = l; return i; }
+  function boom(x, y, z) {
+    const c = PAL[Math.random() * PAL.length | 0], c2 = Math.random() < 0.35 ? PAL[Math.random() * PAL.length | 0] : c, n = 60 + (Math.random() * 40 | 0), sp = (9 + Math.random() * 6) * S, ring = Math.random() < 0.25;
+    for (let k = 0; k < n; k++) { let u = Math.random() * 2 - 1, a = Math.random() * 6.283; if (ring) u = (Math.random() - 0.5) * 0.12; const r = Math.sqrt(1 - u * u), s = sp * (ring ? 1 : 0.6 + Math.random() * 0.4); spawn(x, y, z, Math.cos(a) * r * s, u * s, Math.sin(a) * r * s, k % 2 ? c : c2, 1.3 + Math.random() * 0.9); }
+    pop(0.05 + Math.random() * 0.03);
+  }
+  function pop(v) { try { if (!ctx) return; if (ctx.state !== 'running') return; const len = 0.35, b = ctx.createBuffer(1, ctx.sampleRate * len | 0, ctx.sampleRate), d = b.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 4); const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain(); f.type = 'lowpass'; f.frequency.value = 700; g.gain.value = v; s.buffer = b; s.connect(f); f.connect(g); g.connect(ctx.destination); s.start(); } catch (e) {} }
+  const _f = new THREE.Vector3(), _u = new THREE.Vector3(), _r = new THREE.Vector3();
+  function launch(cam) { const d = R * (0.8 + Math.random() * 0.5); let x, y, z; if (cam && cam.isPerspectiveCamera) { cam.getWorldDirection(_f); _u.set(0, 1, 0).applyQuaternion(cam.quaternion); _r.crossVectors(_f, _u).normalize(); const vh = 2 * d * Math.tan(cam.fov * Math.PI / 360), vw = vh * (cam.aspect || 1.6), up = vh * (0.08 + Math.random() * 0.3), sd = vw * (Math.random() - 0.5) * 0.8; x = cam.position.x + _f.x * d + _u.x * up + _r.x * sd; y = cam.position.y + _f.y * d + _u.y * up + _r.y * sd; z = cam.position.z + _f.z * d + _u.z * up + _r.z * sd; } else { const a = Math.random() * 6.283; x = Math.cos(a) * d; z = Math.sin(a) * d; y = H; } const t = 0.9 + Math.random() * 0.2, rise = H * 0.6, vy = rise / t, i = spawn(x, y - rise, z, (Math.random() - 0.5) * 2 * S, vy, (Math.random() - 0.5) * 2 * S, [1, 0.85, 0.6], t + 0.3); rockets.push({ i, t, vy }); }
+  function target() { const d = new Date(Date.now() - 6 * 3600e3), y = d.getUTCFullYear(), ny = d.getUTCMonth() === 11 ? y + 1 : y; return { ny, ms: Date.UTC(ny, 0, 1) + 6 * 3600e3 - Date.now() }; }
+  function label() { if (!el) return; const { ny, ms } = target(); if (ms > 0) { const s = Math.ceil(ms / 1000), d = s / 86400 | 0, h = s % 86400 / 3600 | 0, m = s % 3600 / 60 | 0, ss = s % 60, p = n => String(n).padStart(2, '0'); el.textContent = '🎆 ' + ny + ' in ' + (d ? d + 'd ' : '') + (d || h ? h + 'h ' : '') + p(m) + 'm ' + p(ss) + 's'; el.classList.toggle('nyBig', s <= 60); } else { el.textContent = ms > -600e3 ? '🎉 HAPPY NEW YEAR ' + ny + '! 🎉' : '🎆 Happy New Year ' + ny + '!'; el.classList.toggle('nyBig', ms > -600e3); } }
+  function init(scene, o = {}) {
+    if (pts) return; R = o.r || R; H = o.h || H; S = o.s || S;
+    geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const cv = document.createElement('canvas'); cv.width = cv.height = 32; const cx = cv.getContext('2d'), gr = cx.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.9)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); cx.fillStyle = gr; cx.fillRect(0, 0, 32, 32);
+    const mat = new THREE.PointsMaterial({ size: o.size || 1.2, map: new THREE.CanvasTexture(cv), vertexColors: true, transparent: true, depthWrite: false, fog: false });
+    pts = new THREE.Points(geo, mat); pts.frustumCulled = false; pts.renderOrder = 5; scene.add(pts);
+    try { const st = document.createElement('style'); st.textContent = '#nyPill{position:fixed;left:50%;top:' + (o.top || 'calc(env(safe-area-inset-top,0px) + 6px)') + ';transform:translateX(-50%);z-index:60;pointer-events:none;padding:4px 12px;border-radius:999px;background:rgba(10,10,20,.62);color:#ffe08a;font:700 12px/1.3 system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap;box-shadow:0 0 14px rgba(255,200,80,.35);transition:font-size .3s}#nyPill.nyBig{font-size:20px;padding:8px 18px;top:18%;color:#fff;background:rgba(40,20,60,.7);box-shadow:0 0 30px rgba(255,90,200,.6)}'; document.head.appendChild(st); el = document.createElement('div'); el.id = 'nyPill'; document.body.appendChild(el); label(); addEventListener('pointerdown', () => { try { if (!ctx) { const A = window.AudioContext || window.webkitAudioContext; if (A) ctx = new A(); } if (ctx && ctx.state !== 'running') ctx.resume(); } catch (e) {} }, { passive: true }); } catch (e) {}
+  }
+  function tick(dt, cam) {
+    if (!pts) return; dt = Math.min(dt, 0.05);
+    if ((elT -= dt) <= 0) { elT = 0.25; label(); }
+    const ms = target().ms, fin = ms <= 0 && ms > -600e3 || ms > 0 && ms < 10e3;
+    if ((next -= dt) <= 0) { launch(cam); if (fin || Math.random() < 0.2) launch(cam); next = fin ? 0.15 + Math.random() * 0.2 : 0.5 + Math.random() * 1.1; }
+    for (let k = rockets.length - 1; k >= 0; k--) { const r = rockets[k]; vel[r.i * 3 + 1] = r.vy / Math.pow(0.35, dt) + 5 * S * dt; if ((r.t -= dt) <= 0) { const j = r.i * 3; boom(rp[j], rp[j + 1], rp[j + 2]); life[r.i] = 0; pos[j + 1] = -1e5; rockets.splice(k, 1); } }
+    const g = 5 * S * dt, drag = Math.pow(0.35, dt);
+    for (let i = 0; i < MAX; i++) { const j = i * 3; if (life[i] <= 0) { if (pos[j + 1] > -1e4) pos[j + 1] = -1e5; continue; } life[i] -= dt; vel[j] *= drag; vel[j + 1] = vel[j + 1] * drag - g; vel[j + 2] *= drag; rp[j] += vel[j] * dt; rp[j + 1] += vel[j + 1] * dt; rp[j + 2] += vel[j + 2] * dt; const f = life[i] / life0[i]; if (life[i] <= 0 || f < 0.4 && Math.random() < 0.5) { pos[j + 1] = -1e5; continue; } pos[j] = rp[j]; pos[j + 1] = rp[j + 1]; pos[j + 2] = rp[j + 2]; col[j] = base[j]; col[j + 1] = base[j + 1]; col[j + 2] = base[j + 2]; }
+    geo.attributes.position.needsUpdate = true; geo.attributes.color.needsUpdate = true;
+  }
+  return { init, tick, boom, get live() { let n = 0; for (let i = 0; i < MAX; i++) if (life[i] > 0) n++; return n; } };
+})();
+try { window.__fw = FW; } catch (e) {}
+if (NY) FW.init(scene, { r: 80, h: 50, size: 2.6, s: 1.2, top: 'calc(env(safe-area-inset-top,0px) + 4px)' });
+if (NY && !C.ny27) { C.ny27 = true; try { saveC(); } catch (e) {} setTimeout(() => { try { banner('HAPPY NEW YEAR', 'Free Happy 2027 skin · check Loadout', 3.5); } catch (e) {} }, 2500); }
 scene.add(camera);
 let baseFov = 72, DPR_MAX = 1.5, dpr = 1.5;
 function appH() { const vv = window.visualViewport; return Math.round(Math.min(window.innerHeight, vv ? vv.height : window.innerHeight)); }
@@ -3186,7 +3229,7 @@ function renderSkins() {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'skin'; b.setAttribute('aria-pressed', String(pressed));
     const sw = '<span class="sw">' + [d.helm == null ? 0x4d5a68 : d.helm, d.vest, d.solid != null ? d.solid : (d.tint || 0x5f6b78)].map(c => '<i style="background:' + SW(c) + '"></i>').join('') + '</span>';
     b.innerHTML = (SKINPREV[k] ? '<img class="skinimg" alt="" src="' + SKINPREV[k] + '">' : sw) + '<span></span><small></small>';
-    b.children[1].textContent = d.name; b.children[2].textContent = locked ? (d.play ? '⏱ ' + fmtPlay(d.play - (C.playT || 0)) + ' left' : d.pass ? 'Season ' + d.pass + ' pass' : d.pshop ? '★ Prestige shop' : d.crate ? (d.only ? 'Vault crate' : 'Shop crate') : PREMIUM_SKINS.has(k) ? 'Premium pass' : 'Locked') : (pressed ? 'Equipped' : 'Tap to equip');
+    b.children[1].textContent = d.name; b.children[2].textContent = locked ? (d.ny ? '🎆 Free Dec 31 – Jan 2' : d.play ? '⏱ ' + fmtPlay(d.play - (C.playT || 0)) + ' left' : d.pass ? 'Season ' + d.pass + ' pass' : d.pshop ? '★ Prestige shop' : d.crate ? (d.only ? 'Vault crate' : 'Shop crate') : PREMIUM_SKINS.has(k) ? 'Premium pass' : 'Locked') : (pressed ? 'Equipped' : 'Tap to equip');
     if (locked) b.disabled = true; else b.addEventListener('click', () => { mySkin = k; store.set('skin', k); renderSkins(); });
     sb.appendChild(b);
   }
@@ -6002,6 +6045,7 @@ function loop() {
   if (state === 'play') { stepNades(dt); stepSalvage(dt); stepMissile(dt); try { stepKS(dt); stepRockets(dt); stepKnife(dt); stepCamoAnim(dt); stepPuffs(dt); } catch (e) {} try { stepSnow(dt); } catch (e) {} if (scanT > 0) scanT = Math.max(0, scanT - dt); updStreak(); }
   if (state === 'play' || (state === 'paused' && mode === 'tdm')) fx(dt);
   radarT -= dt; if (state === 'play' && S.radar && radarT <= 0) { radarT = 0.1; drawRadar(); if (window.scrollY || (document.scrollingElement && document.scrollingElement.scrollTop)) fixViewport(); }
+  if (NY) FW.tick(raw, camera);
   renderer.render(scene, camera);
 }
 
